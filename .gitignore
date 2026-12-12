@@ -1,0 +1,31 @@
+# Local environments & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large binaries, archives, raw PDF & pre-built weights (baked in Docker Hub images)
+*.zip
+*.pdf
+*.mov
+*.mp3
+*.wav
+*.safetensors
+*.bin
+models_cache/
+
+# Large intermediate OCR/index artifacts (reproducible via src/ingest & src/retrieval)
+data/ocr_raw/
+data/index/
+data/cleaned/
+data/train/
+data/figures/figures_catalog.*
+/blind_set_120.json
+logs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

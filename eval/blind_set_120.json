@@ -1,0 +1,2376 @@
+[
+  {
+    "id": "S01",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 2.36 (Sơ đồ giắc cắm RS-232 loại DB-9), các chân 2, 3 và 5 tương ứng với tín hiệu nào?",
+    "options": [
+      "A) Chân 2: RxD, Chân 3: TxD, Chân 5: GND",
+      "B) Chân 2: RTS, Chân 3: CTS, Chân 5: RI",
+      "C) Chân 2: TxD, Chân 3: RxD, Chân 5: DTR",
+      "D) Chân 2: DCD, Chân 3: DSR, Chân 5: RTS"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      88
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S02",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trên giắc cắm RS-232 loại DB-9 (Hình 2.36), chân số 1 và chân số 6 tương ứng với hai tín hiệu điều khiển nào?",
+    "options": [
+      "A) Chân 1: DTR và Chân 6: RI",
+      "B) Chân 1: DCD và Chân 6: DSR",
+      "C) Chân 1: RTS và Chân 6: CTS",
+      "D) Chân 1: DSR và Chân 6: DCD"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      88
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S03",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 2.45 (Các phương pháp chặn đầu cuối RS-485/422), phương pháp nào mắc thêm tụ điện nối tiếp với điện trở chặn để triệt tiêu dòng tiêu thụ một chiều DC?",
+    "options": [
+      "A) Chặn nối tiếp RC (AC termination)",
+      "B) Chặn song song thuần trở 120 Ω",
+      "C) Không chặn đầu cuối",
+      "D) Nối ngắn mạch hai dây A và B xuống đất"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      97
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S04",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 2.10 và Hình 2.11 (Mạch vòng tích cực), hai biện pháp kỹ thuật nào được dùng để xử lý sự cố đứt dây hoặc hỏng một trạm?",
+    "options": [
+      "A) Truyền không đồng bộ UART và bit parity",
+      "B) Ghép nối 3 dây null-modem RS-232",
+      "C) Thuật toán BEB và điện trở chặn 120 Ω",
+      "D) Mạch vòng đúp (dual ring) tự khép vòng và bộ chuyển mạch rẽ nhánh (by-pass)"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      30,
+      31
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S05",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 4.29 (Cấu trúc bức điện AS-i), độ dài bức điện gọi từ trạm chủ và bức điện trả lời từ trạm tớ lần lượt là bao nhiêu bit?",
+    "options": [
+      "A) Trạm chủ 25 bit; trạm tớ 14 bit",
+      "B) Trạm chủ 14 bit; trạm tớ 7 bit",
+      "C) Trạm chủ 64 bit; trạm tớ 32 bit",
+      "D) Trạm chủ 8 bit; trạm tớ 8 bit"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      208
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S06",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 4.43 (Khung MAC Ethernet IEEE 802.3), phần mở đầu Preamble và SFD có độ dài lần lượt là bao nhiêu byte?",
+    "options": [
+      "A) Preamble 4 byte và SFD 4 byte",
+      "B) Preamble 1 byte và SFD 7 byte",
+      "C) Preamble 6 byte và SFD 2 byte",
+      "D) Preamble 7 byte (55H) và SFD 1 byte (D5H)"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      228
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S07",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 4.36 (Bức điện Foundation Fieldbus H1), dung lượng trường dữ liệu tối đa trong một bức điện là bao nhiêu byte?",
+    "options": [
+      "A) 1500 byte",
+      "B) 64 byte",
+      "C) 8 byte",
+      "D) 251 byte"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      217
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S08",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 5.2 (Kiến trúc sơ lược của OPC), thứ tự phân cấp 3 đối tượng bên trong một OPC-Server từ cấp cao xuống cấp thấp là gì?",
+    "options": [
+      "A) OPC-Group -> OPC-Server -> OPC-Item",
+      "B) OPC-Item -> OPC-Group -> OPC-Server",
+      "C) OPC-Server -> OPC-Group -> OPC-Item",
+      "D) OPC-Client -> OPC-Item -> OPC-Group"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      251
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S09",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 1.2 (Mô hình phân cấp chức năng công ty sản xuất công nghiệp), cấp nào nằm ở vị trí thấp nhất (gần thiết bị cảm biến/chấp hành nhất)?",
+    "options": [
+      "A) Cấp chấp hành (Field/Actuator-Sensor level)",
+      "B) Cấp quản lý công ty",
+      "C) Cấp điều hành sản xuất",
+      "D) Cấp điều khiển giám sát"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      5
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S10",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Theo Hình 3.7 (Mục 3.1.3 về cáp quang), điều kiện chiết suất giữa lõi sợi quang (n1) và vỏ bọc (n2) để xảy ra phản xạ toàn phần là gì?",
+    "options": [
+      "A) n1 > n2",
+      "B) Không phụ thuộc n1 và n2",
+      "C) n1 < n2",
+      "D) n1 = n2"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      108
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S11",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong mô hình quy chiếu ISO/OSI, hai lớp con MAC và LLC thuộc lớp nào?",
+    "options": [
+      "A) Lớp mạng (Lớp 3)",
+      "B) Lớp vật lý (Lớp 1)",
+      "C) Lớp liên kết dữ liệu (Lớp 2)",
+      "D) Lớp ứng dụng (Lớp 7)"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      41,
+      43
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S12",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Chuẩn giao thức ứng dụng MMS (Manufacturing Message Specification) tương ứng với tiêu chuẩn quốc tế nào?",
+    "options": [
+      "A) IEEE 802.3u",
+      "B) ISO 9506",
+      "C) EIA/TIA-485A",
+      "D) IEC 61158-2"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      50
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S13",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong chuẩn RS-232, vùng điện áp nào được coi là vùng không xác định (vùng quá độ)?",
+    "options": [
+      "A) Từ -15V đến -3V",
+      "B) Từ -0,2V đến +0,2V",
+      "C) Từ -3V đến +3V",
+      "D) Từ +3V đến +15V"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      86
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S14",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong cấu trúc giao diện mạng (Mục 3.2.1), bộ phận cách ly quang (optocoupler) có chức năng chính là gì?",
+    "options": [
+      "A) Thay thế bộ nhớ RAM của PLC",
+      "B) Cách ly điện thế bảo vệ mạch điều khiển khỏi nhiễu và chênh lệch điện áp đất",
+      "C) Chuyển đổi giao thức từ Modbus sang Ethernet",
+      "D) Tăng tốc độ baud lên 100 Mbit/s"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      112,
+      113,
+      114
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S15",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong giao thức PROFIBUS (Mục 4.1.5), mã khởi đầu SD4 = DCH và SC = E5H lần lượt tương ứng với loại bức điện nào?",
+    "options": [
+      "A) SD4: địa chỉ Broadcast; SC: mã CRC-16",
+      "B) SD4: khung dữ liệu 244 byte; SC: khung không dữ liệu",
+      "C) SD4: khung thẻ bài Token; SC: bức điện xác nhận ngắn 1 byte",
+      "D) SD4: khung lỗi; SC: khung quá tải"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      142,
+      143
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S16",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong chuẩn CAN, bit nào trong trường trọng tài phân biệt Khung dữ liệu (Data Frame = 0) với Khung yêu cầu từ xa (Remote Frame = 1)?",
+    "options": [
+      "A) Bit Parity chẵn",
+      "B) Byte SD2",
+      "C) Bit SFD",
+      "D) Bit RTR (Remote Transmission Request)"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      165,
+      166
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S17",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Hệ thống bus DeviceNet hỗ trợ tối đa bao nhiêu nút mạng (MAC ID) và ba mức tốc độ truyền chuẩn nào?",
+    "options": [
+      "A) Tối đa 64 nút; 125 kbit/s, 250 kbit/s và 500 kbit/s",
+      "B) Tối đa 32 nút; cố định 31,25 kbit/s",
+      "C) Tối đa 127 nút; tới 12 Mbit/s",
+      "D) Tối đa 247 nút; 19,2 kbit/s"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      174,
+      176
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S18",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong giao thức Modbus chuẩn (Master/Slave), địa chỉ 0 được dành riêng cho mục đích gì?",
+    "options": [
+      "A) Địa chỉ bị lỗi không được dùng",
+      "B) Địa chỉ của trạm tớ ưu tiên cao nhất",
+      "C) Địa chỉ phát quảng bá (Broadcast) gửi tới mọi trạm tớ",
+      "D) Địa chỉ của trạm chủ Master"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      182,
+      183
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S19",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong Modbus RTU, khoảng thời gian im lặng tối thiểu để đánh dấu bắt đầu và kết thúc một khung bức điện là bao nhiêu?",
+    "options": [
+      "A) Bắt đầu bằng dấu ':' và kết thúc bằng CRLF",
+      "B) Tối thiểu 3,5 lần thời gian truyền một ký tự",
+      "C) Đúng 1,5 lần thời gian truyền một ký tự",
+      "D) Tối đa 1 giây"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      185
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S20",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong Foundation Fieldbus H1, trạm nào chịu trách nhiệm điều phối lịch trình truy nhập bus tiền định?",
+    "options": [
+      "A) Repeater Lớp 1",
+      "B) LAS (Link Active Scheduler)",
+      "C) Switch Ethernet",
+      "D) Trạm Modbus Master"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      216
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S21",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Trong chuẩn OPC (Mục 5.3.2), hai giao diện lập trình chuẩn là Custom Interface và Automation Interface được thiết kế cho những ngôn ngữ nào?",
+    "options": [
+      "A) Cả hai chỉ dùng trên Linux không qua COM/DCOM",
+      "B) Custom Interface cho Modbus; Automation Interface cho AS-i",
+      "C) Custom Interface cho C/C++; Automation Interface cho Visual Basic/Delphi/SCADA",
+      "D) Custom Interface cho cáp đồng trục; Automation Interface cho cáp quang"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      250,
+      251,
+      252
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S22",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Chuẩn IEC 61131-5 (Mục 5.3.1) quy định về nội dung nào trong tích hợp hệ thống tự động hóa?",
+    "options": [
+      "A) Điện áp chênh lệch đầu ra RS-485",
+      "B) Cấu trúc cáp dẹt màu vàng AS-i",
+      "C) Ngôn ngữ lập trình bậc thang Ladder cho PLC",
+      "D) Các khối hàm và dịch vụ truyền thông chuẩn hóa cho bộ điều khiển khả trình PLC"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      246,
+      247
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S23",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về chuẩn Foundation Fieldbus?",
+    "options": [
+      "A) Nhánh H1 sử dụng truyền dẫn MBP (IEC 1158-2) tốc độ 31,25 kbit/s",
+      "B) Trạm LAS điều phối lịch trình truy nhập bus trong H1",
+      "C) Nhánh HSE chạy ở tốc độ 100 Mbit/s dựa trên Fast Ethernet",
+      "D) Cả hai nhánh H1 và HSE đều chỉ chạy ở tốc độ duy nhất 31,25 kbit/s"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      212,
+      213,
+      216,
+      234
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S24",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về các thiết bị liên kết mạng (Mục 3.4)?",
+    "options": [
+      "A) Cầu nối (Bridge) hoạt động ở Lớp 2 dựa trên địa chỉ MAC",
+      "B) Bộ lặp (Repeater) hoạt động ở Lớp 3 và có chức năng định tuyến gói tin IP giữa các mạng khác giao thức",
+      "C) Gateway hoạt động lên tới Lớp 7 để chuyển đổi giao thức giữa các mạng khác chuẩn",
+      "D) Bộ định tuyến (Router) hoạt động ở Lớp 3 thực hiện tìm đường chuyển tiếp gói tin"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      126,
+      128,
+      129,
+      130
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S25",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về sơ đồ giắc cắm RS-232 loại DB-9 (Hình 2.36)?",
+    "options": [
+      "A) Chân số 2 là RxD và chân số 3 là TxD",
+      "B) Chân số 5 là GND (đất tín hiệu chung)",
+      "C) Chân số 1 là chân phát dữ liệu TxD và chân số 5 là chân báo chuông RI",
+      "D) Chân số 7 là RTS và chân số 8 là CTS"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      88
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S26",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về cáp quang (Mục 3.1.3)?",
+    "options": [
+      "A) Cáp quang mang lại khả năng cách ly điện tuyệt đối",
+      "B) Sợi quang đơn mode có lõi rất nhỏ (~8-10 µm), ít tán sắc nhất",
+      "C) Cáp quang dễ bị nhiễu điện từ mạnh nên bắt buộc phải bọc thêm lưới đồng chống nhiễu",
+      "D) Cáp quang truyền tín hiệu ánh sáng theo nguyên lý phản xạ toàn phần (n1 > n2)"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      107,
+      108,
+      109
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S27",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về khung dữ liệu của hệ thống bus CAN?",
+    "options": [
+      "A) Trường dữ liệu có độ dài từ 0 đến 8 byte",
+      "B) Mã định danh dài 11 bit ở CAN 2.0A và 29 bit ở CAN 2.0B",
+      "C) Sử dụng mã kiểm lỗi CRC 32 bit giống Ethernet IEEE 802.3",
+      "D) Kết thúc khung bằng trường EOF gồm 7 bit mức lặn liên tiếp"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      164,
+      165,
+      169
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S28",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về khung MAC Ethernet IEEE 802.3 (Hình 4.43)?",
+    "options": [
+      "A) Mở đầu gồm Preamble 7 byte và SFD 1 byte",
+      "B) Trường dữ liệu (Data) chỉ dài tối đa 8 byte giống như CAN",
+      "C) Địa chỉ đích và địa chỉ nguồn chuẩn dài 6 byte",
+      "D) Cuối khung có trường kiểm lỗi FCS 4 byte (CRC-32)"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      228
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S29",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về chuẩn OPC (Mục 5.3.2)?",
+    "options": [
+      "A) Cấu trúc đối tượng phân cấp gồm OPC-Server -> OPC-Group -> OPC-Item",
+      "B) OPC xây dựng trên nền tảng COM/DCOM của Microsoft",
+      "C) OPC chuẩn hóa giao diện phần mềm giữa thiết bị điều khiển và ứng dụng SCADA/HMI",
+      "D) OPC là một chuẩn cáp truyền dẫn vật lý ở Lớp 1 thay thế cho RS-485"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      249,
+      250,
+      251
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "S30",
+    "type": "single",
+    "category": "blind_single",
+    "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về chế độ truyền Modbus ASCII và Modbus RTU?",
+    "options": [
+      "A) Modbus RTU truyền dòng nhị phân 8 bit liên tục với hiệu suất cao hơn ASCII",
+      "B) Modbus ASCII biểu diễn mỗi byte bằng hai ký tự ASCII (7 bit) và bắt đầu bằng dấu ':'",
+      "C) Modbus ASCII dùng mã kiểm lỗi CRC 16 bit còn Modbus RTU dùng LRC 8 bit",
+      "D) Modbus RTU dùng khoảng trống tối thiểu 3,5 ký tự để tách khung"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      184,
+      185,
+      189
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M01",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Với đoạn dây dẫn dài l = 300 m và vận tốc lan truyền tín hiệu k·c = 2×10^8 m/s, thời gian lan truyền tín hiệu T_s bằng bao nhiêu?",
+    "options": [
+      "A) 4.5 µs",
+      "B) 3 µs",
+      "C) 0.75 µs",
+      "D) 1.5 µs"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      19
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M02",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Với đoạn dây dẫn dài l = 600 m và vận tốc lan truyền tín hiệu k·c = 2×10^8 m/s, thời gian lan truyền tín hiệu T_s bằng bao nhiêu?",
+    "options": [
+      "A) 3 µs",
+      "B) 1.5 µs",
+      "C) 6 µs",
+      "D) 9 µs"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      19
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M03",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Với đoạn dây dẫn dài l = 900 m và vận tốc lan truyền tín hiệu k·c = 2×10^8 m/s, thời gian lan truyền tín hiệu T_s bằng bao nhiêu?",
+    "options": [
+      "A) 13.5 µs",
+      "B) 2.25 µs",
+      "C) 4.5 µs",
+      "D) 9 µs"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      19
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M04",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Với đoạn dây dẫn dài l = 1400 m và vận tốc lan truyền tín hiệu k·c = 2×10^8 m/s, thời gian lan truyền tín hiệu T_s bằng bao nhiêu?",
+    "options": [
+      "A) 3.5 µs",
+      "B) 21 µs",
+      "C) 7 µs",
+      "D) 14 µs"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      19
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M05",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo điều kiện CSMA/CA (l·v < 100.000.000 m·bit/s), nếu tốc độ truyền là 200 kbit/s thì chiều dài dây dẫn tối đa phải nhỏ hơn bao nhiêu?",
+    "options": [
+      "A) 1000 m",
+      "B) 500 m",
+      "C) 2000 m",
+      "D) 250 m"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      66
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M06",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo điều kiện CSMA/CA (l·v < 100.000.000 m·bit/s), nếu tốc độ truyền là 250 kbit/s thì chiều dài dây dẫn tối đa phải nhỏ hơn bao nhiêu?",
+    "options": [
+      "A) 800 m",
+      "B) 200 m",
+      "C) 1600 m",
+      "D) 400 m"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      66
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M07",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo điều kiện CSMA/CA (l·v < 100.000.000 m·bit/s), nếu tốc độ truyền là 800 kbit/s thì chiều dài dây dẫn tối đa phải nhỏ hơn bao nhiêu?",
+    "options": [
+      "A) 250 m",
+      "B) 62 m",
+      "C) 125 m",
+      "D) 500 m"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      66
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M08",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Trong mạng CSMA/CD có tốc độ truyền v = 100 Mbit/s và chiều dài dây dẫn l = 50 m (k·c = 2×10^8 m/s), chiều dài bức điện tối thiểu để phát hiện xung đột là bao nhiêu bit?",
+    "options": [
+      "A) 50 bit",
+      "B) 25 bit",
+      "C) 100 bit",
+      "D) 200 bit"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      64
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M09",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Trong mạng CSMA/CD có tốc độ truyền v = 100 Mbit/s và chiều dài dây dẫn l = 200 m (k·c = 2×10^8 m/s), chiều dài bức điện tối thiểu để phát hiện xung đột là bao nhiêu bit?",
+    "options": [
+      "A) 200 bit",
+      "B) 400 bit",
+      "C) 100 bit",
+      "D) 800 bit"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      64
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M10",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Trong mạng CSMA/CD có tốc độ truyền v = 10 Mbit/s và chiều dài dây dẫn l = 500 m (k·c = 2×10^8 m/s), chiều dài bức điện tối thiểu để phát hiện xung đột là bao nhiêu bit?",
+    "options": [
+      "A) 25 bit",
+      "B) 200 bit",
+      "C) 50 bit",
+      "D) 100 bit"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      64
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M11",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo định lý Nyquist cho kênh truyền không nhiễu có băng thông H = 4 kHz và X = 8 mức tín hiệu rời rạc, tốc độ truyền bit tối đa bằng bao nhiêu?",
+    "options": [
+      "A) 36 kbit/s",
+      "B) 12 kbit/s",
+      "C) 48 kbit/s",
+      "D) 24 kbit/s"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      102
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M12",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo định lý Nyquist cho kênh truyền không nhiễu có băng thông H = 8 kHz và X = 8 mức tín hiệu rời rạc, tốc độ truyền bit tối đa bằng bao nhiêu?",
+    "options": [
+      "A) 72 kbit/s",
+      "B) 24 kbit/s",
+      "C) 48 kbit/s",
+      "D) 96 kbit/s"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      102
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M13",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo định lý Nyquist cho kênh truyền không nhiễu có băng thông H = 15 kHz và X = 4 mức tín hiệu rời rạc, tốc độ truyền bit tối đa bằng bao nhiêu?",
+    "options": [
+      "A) 90 kbit/s",
+      "B) 30 kbit/s",
+      "C) 60 kbit/s",
+      "D) 120 kbit/s"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      102
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M14",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo định lý Shannon cho kênh truyền có nhiễu với băng thông H = 4 kHz và tỷ số tín hiệu trên nhiễu S/N = 15, tốc độ truyền bit tối đa đạt bao nhiêu?",
+    "options": [
+      "A) 16 kbit/s",
+      "B) 8 kbit/s",
+      "C) 26 kbit/s",
+      "D) 32 kbit/s"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      102
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M15",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo định lý Shannon cho kênh truyền có nhiễu với băng thông H = 10 kHz và tỷ số tín hiệu trên nhiễu S/N = 31, tốc độ truyền bit tối đa đạt bao nhiêu?",
+    "options": [
+      "A) 60 kbit/s",
+      "B) 100 kbit/s",
+      "C) 25 kbit/s",
+      "D) 50 kbit/s"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      102
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M16",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo định lý Shannon cho kênh truyền có nhiễu với băng thông H = 20 kHz và tỷ số tín hiệu trên nhiễu S/N = 7, tốc độ truyền bit tối đa đạt bao nhiêu?",
+    "options": [
+      "A) 30 kbit/s",
+      "B) 60 kbit/s",
+      "C) 120 kbit/s",
+      "D) 70 kbit/s"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      102
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M17",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Một bức điện có m = 8 bit dữ liệu thực, tổng độ dài n = 10 bit và tỉ lệ lỗi bit p = 0.0. Hiệu suất truyền dữ liệu E xấp xỉ bằng bao nhiêu phần trăm?",
+    "options": [
+      "A) 56.0%",
+      "B) 92.5%",
+      "C) 68.0%",
+      "D) 80.0%"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      69,
+      70
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M18",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Một bức điện có m = 16 bit dữ liệu thực, tổng độ dài n = 20 bit và tỉ lệ lỗi bit p = 0.001. Hiệu suất truyền dữ liệu E xấp xỉ bằng bao nhiêu phần trăm?",
+    "options": [
+      "A) 78.4%",
+      "B) 66.6%",
+      "C) 90.9%",
+      "D) 54.9%"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      69,
+      70
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M19",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Một bức điện có m = 64 bit dữ liệu thực, tổng độ dài n = 80 bit và tỉ lệ lỗi bit p = 0.001. Hiệu suất truyền dữ liệu E xấp xỉ bằng bao nhiêu phần trăm?",
+    "options": [
+      "A) 51.7%",
+      "B) 62.7%",
+      "C) 73.8%",
+      "D) 86.3%"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      69,
+      70
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M20",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Trong mạng AS-i có 15 trạm tớ (cộng thêm 2 bức điện quản trị mặc định, mỗi giao dịch 25 bit, mỗi bit 6 µs) và trung bình có 0 bức điện lỗi phải gửi lại mỗi chu kỳ, thời gian chu kỳ bus bằng bao nhiêu?",
+    "options": [
+      "A) 3.75 ms",
+      "B) 3.0 ms",
+      "C) 2.1 ms",
+      "D) 2.55 ms"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      210,
+      211
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M21",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Trong mạng AS-i có 20 trạm tớ (cộng thêm 2 bức điện quản trị mặc định, mỗi giao dịch 25 bit, mỗi bit 6 µs) và trung bình có 1 bức điện lỗi phải gửi lại mỗi chu kỳ, thời gian chu kỳ bus bằng bao nhiêu?",
+    "options": [
+      "A) 3.0 ms",
+      "B) 3.9 ms",
+      "C) 3.45 ms",
+      "D) 4.65 ms"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      210,
+      211
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M22",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Trong mạng AS-i có 31 trạm tớ (cộng thêm 2 bức điện quản trị mặc định, mỗi giao dịch 25 bit, mỗi bit 6 µs) và trung bình có 2 bức điện lỗi phải gửi lại mỗi chu kỳ, thời gian chu kỳ bus bằng bao nhiêu?",
+    "options": [
+      "A) 4.8 ms",
+      "B) 6.45 ms",
+      "C) 5.7 ms",
+      "D) 5.25 ms"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      210,
+      211
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M23",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Tính phần dư R của mã kiểm tra CRC cho chuỗi dữ liệu nhị phân I = 110110 với đa thức sinh G = 1011:",
+    "options": [
+      "A) 011",
+      "B) 001",
+      "C) 010",
+      "D) 100"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      73,
+      74
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M24",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Tính phần dư R của mã kiểm tra CRC cho chuỗi dữ liệu nhị phân I = 101100 với đa thức sinh G = 1011:",
+    "options": [
+      "A) 000",
+      "B) 010",
+      "C) 001",
+      "D) 100"
+    ],
+    "answer": [
+      "A"
+    ],
+    "expected_book_pages": [
+      73,
+      74
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M25",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Tính phần dư R của mã kiểm tra CRC cho chuỗi dữ liệu nhị phân I = 111010 với đa thức sinh G = 1101:",
+    "options": [
+      "A) 011",
+      "B) 110",
+      "C) 000",
+      "D) 010"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      73,
+      74
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M26",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Với chuỗi dữ liệu 7 bit 1011100, nếu dùng phương pháp kiểm tra bit chẵn lẻ chẵn (even parity) thì giá trị bit parity bổ sung là bao nhiêu?",
+    "options": [
+      "A) Bit 2",
+      "B) Bit 0",
+      "C) Không cần bit kiểm tra",
+      "D) Bit 1"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      70,
+      71
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M27",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Với chuỗi dữ liệu 7 bit 1101010, nếu dùng phương pháp kiểm tra bit chẵn lẻ lẻ (odd parity) thì giá trị bit parity bổ sung là bao nhiêu?",
+    "options": [
+      "A) Không cần bit kiểm tra",
+      "B) Bit 0",
+      "C) Bit 1",
+      "D) Bit 2"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      70,
+      71
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M28",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Một mạng truyền thông có chiều dài bức điện n = 128 bit, tốc độ truyền v = 1000 kbit/s và tỉ lệ lỗi còn lại R = 10^-10. Thời gian trung bình giữa hai lần lỗi T_MTBF bằng bao nhiêu giây?",
+    "options": [
+      "A) 12800000 giây",
+      "B) 128000 giây",
+      "C) 1280000 giây",
+      "D) 640000 giây"
+    ],
+    "answer": [
+      "C"
+    ],
+    "expected_book_pages": [
+      68
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M29",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Một mạng truyền thông có chiều dài bức điện n = 200 bit, tốc độ truyền v = 500 kbit/s và tỉ lệ lỗi còn lại R = 10^-9. Thời gian trung bình giữa hai lần lỗi T_MTBF bằng bao nhiêu giây?",
+    "options": [
+      "A) 200000 giây",
+      "B) 4000000 giây",
+      "C) 40000 giây",
+      "D) 400000 giây"
+    ],
+    "answer": [
+      "D"
+    ],
+    "expected_book_pages": [
+      68
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "M30",
+    "type": "math",
+    "category": "blind_math",
+    "question": "Theo thuật toán BEB trong Ethernet 802.3, xác suất để 2 trạm tiếp tục xảy ra xung đột tới lần thứ 3 là bao nhiêu?",
+    "options": [
+      "A) 0.25",
+      "B) 0.125",
+      "C) 0.0625",
+      "D) 0.5"
+    ],
+    "answer": [
+      "B"
+    ],
+    "expected_book_pages": [
+      230,
+      231
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U01",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những chân tín hiệu nào sau đây thuộc giắc cắm RS-232 loại DB-9 chuẩn (Hình 2.36)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Chân 5 (GND — đất tín hiệu chung)",
+      "B) Chân 7 (RTS) và Chân 8 (CTS)",
+      "C) Chân 10 (+24V DC cấp nguồn động cơ)",
+      "D) Chân 2 (RxD) và Chân 3 (TxD)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "expected_book_pages": [
+      88
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U02",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những ưu điểm nào sau đây thuộc về cáp quang so với cáp đồng trong mạng công nghiệp (Mục 3.1.3)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Cho phép đồng tải nguồn nuôi 24V DC qua lõi thủy tinh",
+      "B) Miễn nhiễm hoàn toàn với nhiễu điện từ trường",
+      "C) Cách ly điện tuyệt đối, an toàn cháy nổ",
+      "D) Suy hao rất nhỏ, băng thông rộng và truyền xa"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      107,
+      108,
+      109
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U03",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những trường nào sau đây nằm trong cấu trúc khung dữ liệu chuẩn CAN 2.0A (Hình 4.9)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Trường trọng tài gồm Identifier 11 bit và bit RTR",
+      "B) Trường dữ liệu từ 0 đến 8 byte",
+      "C) Trường kiểm lỗi CRC 15 bit và xác nhận ACK",
+      "D) Preamble 7 byte (55H) và SFD 1 byte (D5H)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      164,
+      165,
+      166
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U04",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những đối tượng thành phần nào nằm trong kiến trúc phân cấp của một OPC-Server (Hình 5.2)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) OPC-Item",
+      "B) OPC-Server",
+      "C) OPC-Group",
+      "D) LAS (Link Active Scheduler)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      251
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U05",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những đặc điểm nào sau đây ĐÚNG về chuẩn Fast Ethernet (IEEE 802.3u)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) 100BASE-FX dùng cáp quang đạt chiều dài tới 2000 m",
+      "B) 100BASE-TX dùng cáp Cat 5 (tối đa 100 m) và mã hóa 4B5B",
+      "C) Tốc độ truyền dữ liệu đạt 100 Mbit/s",
+      "D) Chỉ chạy ở tốc độ cố định 31,25 kbit/s dùng mã Manchester-II"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      232,
+      233
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U06",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những chuẩn bus nào sau đây sử dụng kỹ thuật truyền dẫn MBP (IEC 1158-2) tốc độ 31,25 kbit/s? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Foundation Fieldbus H1",
+      "B) AS-i",
+      "C) DeviceNet",
+      "D) PROFIBUS-PA"
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "expected_book_pages": [
+      98,
+      157,
+      213
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U07",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phương pháp truy nhập bus nào sau đây thuộc nhóm truy nhập NGẪU NHIÊN (không tiền định)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) TDMA",
+      "B) Token Passing",
+      "C) CSMA/CD (Ethernet 802.3)",
+      "D) CSMA/CA (CAN)"
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      56,
+      62,
+      65
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U08",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phương pháp kiểm lỗi nào được trình bày trong mục Bảo toàn dữ liệu (Chương 2)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Mã dư vòng CRC",
+      "B) Mã hóa dịch tần số FSK",
+      "C) Bit chẵn lẻ một chiều (Parity bit)",
+      "D) Bit chẵn lẻ hai chiều (2D Parity)"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      70,
+      71,
+      73
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U09",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phương pháp chặn đầu cuối (Termination) nào được trình bày cho RS-485/422 (Hình 2.45)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Chặn nối tiếp RC giảm dòng tiêu thụ DC",
+      "B) Chặn tin cậy / phân cực (Fail-safe biasing)",
+      "C) Chặn song song bằng 1 điện trở đơn (~120 Ω)",
+      "D) Nối ngắn mạch trực tiếp hai dây A và B xuống đất"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      97
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U10",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những chuẩn Ethernet 10 Mbit/s nào sau đây thuộc họ IEEE 802.3? (Chọn nhiều đáp án)",
+    "options": [
+      "A) PROFIBUS-FMS",
+      "B) 10BASE5 (cáp đồng trục dày, 500 m)",
+      "C) 10BASE-T (đôi dây xoắn, cấu trúc sao, 100 m)",
+      "D) 10BASE2 (cáp đồng trục mỏng, 185-200 m)"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      225,
+      226
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U11",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những đặc điểm nào sau đây ĐÚNG về hệ thống bus AS-i? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Tốc độ 167 kbit/s, chu kỳ bus ~5 ms cho 31 trạm tớ",
+      "B) Mã hóa bit APM triệt tiêu dòng một chiều",
+      "C) Cáp dẹt 2 dây màu vàng đồng tải nguồn nuôi và tín hiệu",
+      "D) Sử dụng mô hình đối tượng CIP trên nền CAN"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      205,
+      208,
+      210
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U12",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những đặc trưng nào sau đây ĐÚNG về giao thức Modbus chuẩn? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Sử dụng khung tổng hợp dạng thanh ghi dịch chuyển trên mạch vòng",
+      "B) Là giao thức Lớp 7 hoạt động theo cơ chế Master/Slave",
+      "C) Hỗ trợ chế độ truyền ASCII (LRC 8 bit) và RTU (CRC 16 bit)",
+      "D) Hỗ trợ tối đa 247 trạm tớ và địa chỉ 0 là Broadcast"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      182,
+      184,
+      189
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U13",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những loại cáp nào được trình bày trong mục Phương tiện truyền dẫn (Chương 3)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Cáp đồng trục (Coaxial)",
+      "B) Ống dẫn khí nén thủy lực",
+      "C) Cáp quang (Fiber optic)",
+      "D) Cáp đôi dây xoắn (STP và UTP)"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      104,
+      106,
+      107
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U14",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những định dạng bức điện nào tồn tại trong giao thức PROFIBUS (Mục 4.1.5)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Khung thẻ bài Token (SD4 = DCH) và xác nhận ngắn (SC = E5H)",
+      "B) Khung không dữ liệu (SD1 = 10H)",
+      "C) Khung dữ liệu độ dài biến đổi tới 244 byte (SD2 = 68H)",
+      "D) Khung 14 bit gọi từ trạm chủ và 7 bit trả lời từ trạm tớ"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      142,
+      143
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U15",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những đặc điểm nào ĐÚNG về chuẩn Foundation Fieldbus (Mục 4.7)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Nhánh HSE chạy 100 Mbit/s dựa trên Fast Ethernet",
+      "B) Nhánh H1 dùng truyền dẫn MBP tốc độ 31,25 kbit/s, an toàn cháy nổ",
+      "C) Hỗ trợ phân tán các khối chức năng điều khiển (AI, AO, PID) xuống thiết bị trường",
+      "D) Dùng cáp đồng trục dày 10BASE5 với bộ nối vampire tap cho nhánh H1"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      212,
+      213,
+      220,
+      234
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U16",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những biện pháp nào giúp xử lý sự cố trong cấu trúc mạch vòng tích cực (Hình 2.10–2.11)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Hạ tốc độ truyền xuống 10 bit/s",
+      "B) Sử dụng mạch vòng đúp (dual ring) tự khép vòng khi đứt cáp",
+      "C) Sử dụng bộ chuyển mạch rẽ nhánh (by-pass) tách trạm hỏng",
+      "D) Tháo bỏ điện trở chặn 120 Ω"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      30,
+      31
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U17",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những dịch vụ truyền thông chuẩn nào được định nghĩa trong IEC 61131-5 cho PLC (Hình 5.1)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Kiểm tra trạng thái (STATUS, USTATUS)",
+      "B) Gửi/nhận có xác nhận (SEND, RCV) và không xác nhận (USEND, URCV)",
+      "C) Thuật toán phân giải xung đột BEB 512 bit",
+      "D) Đọc/ghi biến từ xa (READ, WRITE)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "expected_book_pages": [
+      246,
+      247,
+      248
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U18",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những đặc điểm nào thuộc về chuẩn truyền dẫn RS-485? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Hỗ trợ bán song công 2 dây hoặc toàn song công 4 dây",
+      "B) Sử dụng mức điện áp +3V đến +15V không đối xứng so với đất",
+      "C) Truyền dẫn chênh lệch đối xứng trên đôi dây xoắn",
+      "D) Hỗ trợ ghép nối nhiều điểm tối đa 32 tải đơn vị trên một đoạn chuẩn"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      91,
+      95,
+      96
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U19",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những vai trò chính nào của mạng truyền thông công nghiệp được nêu ở Chương 1? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Loại bỏ hoàn toàn nhu cầu dùng giao thức và phần mềm cấu hình mạng",
+      "B) Tăng tính linh hoạt, dễ mở rộng và tái cấu trúc hệ thống",
+      "C) Nâng cao độ tin cậy, chống nhiễu và hỗ trợ chẩn đoán lỗi từ xa",
+      "D) Đơn giản hóa cấu trúc liên kết và giảm chi phí dây dẫn, lắp đặt"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      2,
+      3
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U20",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những trường nào có trong cấu trúc khung MAC Ethernet IEEE 802.3 (Hình 4.43)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Preamble (7 byte) và SFD (1 byte)",
+      "B) Data/PAD (46-1500 byte) và FCS CRC-32 (4 byte)",
+      "C) Địa chỉ đích và địa chỉ nguồn (6 byte)",
+      "D) Trường DLC 4 bit và bit RTR của CAN"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      228
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U21",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phát biểu nào ĐÚNG về hệ thống bus DeviceNet (Mục 4.3)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Hỗ trợ 3 tốc độ chuẩn 125 kbit/s, 250 kbit/s và 500 kbit/s",
+      "B) Xây dựng dựa trên lớp vật lý và lớp liên kết dữ liệu của CAN",
+      "C) Chỉ sử dụng cáp đồng trục mỏng RG-58 với đầu nối BNC",
+      "D) Hỗ trợ tối đa 64 nút mạng (MAC ID 0-63)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "expected_book_pages": [
+      174,
+      176
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U22",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phát biểu nào ĐÚNG về phương pháp mã hóa bit Manchester-II (Mục 2.7.3)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Tự mang thông tin đồng bộ nhịp",
+      "B) Mã hóa bit bằng sườn chuyển mức ở giữa chu kỳ bit",
+      "C) Triệt tiêu dòng một chiều nên cho phép đồng tải nguồn nuôi",
+      "D) Có dải tần chỉ bằng một nửa so với mã NRZ"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      79
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U23",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phát biểu nào ĐÚNG về chế độ truyền tải dữ liệu (Mục 2.2)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Truyền đơn công (simplex) cho phép hai bên gửi và nhận đồng thời",
+      "B) Truyền nối tiếp truyền từng bit tuần tự trên một đường truyền",
+      "C) Truyền hai chiều bán phần (half-duplex) chỉ truyền theo một chiều tại một thời điểm",
+      "D) Truyền hai chiều toàn phần (full-duplex) cho phép gửi và nhận đồng thời"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      21,
+      23
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U24",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những cấu trúc mạng (Topology) cơ bản nào được trình bày trong Mục 2.3? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Cấu trúc mạch vòng tích cực (Ring)",
+      "B) Cấu trúc lưới vệ tinh quỹ đạo thấp",
+      "C) Cấu trúc hình sao (Star) và cấu trúc cây (Tree)",
+      "D) Cấu trúc đường thẳng (Bus)"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      26,
+      27,
+      29,
+      31,
+      32
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U25",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những thiết bị liên kết mạng nào được trình bày trong Mục 3.4? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Bộ biến tần điều khiển động cơ 3 pha",
+      "B) Bộ định tuyến (Router — Lớp 3) và Gateway (Lớp 7)",
+      "C) Bộ lặp (Repeater — Lớp 1)",
+      "D) Cầu nối (Bridge — Lớp 2)"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      126,
+      128,
+      129,
+      130
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U26",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phiên bản chính nào thuộc họ giao thức PROFIBUS (Mục 4.1)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) PROFIBUS-FMS (giao tiếp đa năng ở cấp điều khiển)",
+      "B) PROFIBUS-PA (cho tự động hóa quá trình, chống cháy nổ)",
+      "C) PROFIBUS-ASi (dùng cáp dẹt màu vàng 167 kbit/s)",
+      "D) PROFIBUS-DP (cho vào/ra phân tán tốc độ cao)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "expected_book_pages": [
+      134,
+      144,
+      150,
+      157
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U27",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phát biểu nào ĐÚNG về hệ thống bus CAN (Mục 4.2)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Khung dữ liệu mang tối đa 1500 byte",
+      "B) Truy nhập bus CSMA/CA với trọng tài phân giải theo từng bit không phá hủy",
+      "C) Hỗ trợ địa chỉ hóa theo nội dung thông báo (Identifier 11/29 bit)",
+      "D) Hỗ trợ cơ chế nhồi bit (Bit Stuffing) sau 5 bit giống nhau liên tiếp"
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "expected_book_pages": [
+      163,
+      164,
+      168,
+      170
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U28",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những phương tiện truyền dẫn nào có khả năng ghép nối các thiết bị ở cấp trường trong Chương 3? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Đôi dây xoắn có bọc chống nhiễu STP",
+      "B) Cáp quang (đơn mode và đa mode)",
+      "C) Dây dẫn cao áp 110 kV",
+      "D) Đôi dây xoắn không bọc chống nhiễu UTP"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "expected_book_pages": [
+      104,
+      105,
+      107
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U29",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những yếu tố nào thuộc bước đánh giá và lựa chọn giải pháp mạng trong Chương 5 (Mục 5.2)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Đặc thù của lĩnh vực ứng dụng (chế tạo rời rạc vs quá trình cháy nổ)",
+      "B) Đặc thù của cấp ứng dụng (chấp hành, điều khiển, giám sát)",
+      "C) Màu sơn tường của nhà xưởng",
+      "D) Yêu cầu kỹ thuật chi tiết và yêu cầu kinh tế"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "expected_book_pages": [
+      241,
+      242,
+      244,
+      245
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "U30",
+    "type": "multi",
+    "category": "blind_multi",
+    "question": "Những giao diện chuẩn nào được định nghĩa trong kiến trúc OPC (Mục 5.3.2, Hình 5.3)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Giao diện điện trở chặn 120 Ω",
+      "B) Custom Interface (hiệu năng cao cho C/C++)",
+      "C) Automation Interface (Wrapper cho VB/SCADA)",
+      "D) Giao diện RS-485 hai dây bán song công"
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "expected_book_pages": [
+      250,
+      252
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T01",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Theo Hình 2.36 (giắc RS-232 DB-9), chân số 2 là RxD, chân số 3 là TxD và chân số 5 là GND.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      88
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T02",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong Hình 2.45, phương pháp chặn đầu cuối nối tiếp RC (tụ điện nối tiếp điện trở) giúp giảm dòng tiêu thụ một chiều DC so với chặn song song thuần trở.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      97
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T03",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Cáp quang đơn mode (Single-mode) có đường kính lõi nhỏ hơn nhiều so với cáp quang đa mode (Multi-mode) và ít bị tán sắc hơn.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      108,
+      109
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T04",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong cấu trúc bức điện PROFIBUS, mã khởi đầu SD4 = DCH dùng cho khung thẻ bài Token và SC = E5H dùng cho xác nhận ngắn 1 byte.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      142,
+      143
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T05",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Theo Hình 4.29, trong mạng AS-i, bức điện gọi từ trạm chủ dài 14 bit và bức điện trả lời từ trạm tớ dài 7 bit.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      208
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T06",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong khung MAC Ethernet IEEE 802.3 (Hình 4.43), tổng chiều dài tối thiểu của một khung MAC (từ Destination Address đến FCS) là 64 byte.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      228
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T07",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Bộ chuyển mạch (Switch) trong mạng LAN Ethernet 802.3 giúp tách miền xung đột giữa các cổng và cho phép truyền song công toàn phần.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      231,
+      232
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T08",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Kiến trúc đối tượng của một OPC-Server (Hình 5.2) gồm 3 cấp phân cấp là OPC-Server -> OPC-Group -> OPC-Item.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      251
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T09",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong Foundation Fieldbus H1, các khối chức năng điều khiển vòng kín (AI, PID, AO) có thể được thực thi phân tán ngay tại các thiết bị trường.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      220,
+      222
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T10",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong chuẩn RS-232, mức điện áp từ +3V đến +15V ứng với giá trị logic 0, còn từ -15V đến -3V ứng với giá trị logic 1.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      86
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T11",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong giao thức Modbus RTU dùng mã kiểm lỗi CRC 16 bit, còn trong Modbus ASCII dùng mã kiểm lỗi LRC 8 bit.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      189
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T12",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Phương pháp điều chế dịch tần số FSK (Mục 2.7.5) có khả năng triệt tiêu dòng một chiều nhờ tính chất điều hòa của tín hiệu hình sin.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      80
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T13",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Cáp đôi dây xoắn STP có lớp vỏ bọc chống nhiễu nên khả năng chống nhiễu điện từ tốt hơn cáp UTP.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      105
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T14",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong mạng INTERBUS, mỗi trạm thiết bị được định địa chỉ tự động dựa theo vị trí vật lý của nó trên mạch vòng.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      196
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T15",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Phương pháp kiểm tra bit chẵn lẻ hai chiều (2D Parity) có khoảng cách Hamming d = 4.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ],
+    "expected_book_pages": [
+      71,
+      72
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T16",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Theo Hình 2.36 (giắc RS-232 DB-9), chân số 1 là chân đất tín hiệu GND và chân số 5 là chân DCD.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      88
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T17",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong mạng Ethernet 10BASE2, các trạm nối vào cáp đồng trục dày bằng bộ nối vòi hút (vampire tap) với chiều dài đoạn tối đa 500 m.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      225,
+      226
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T18",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Chuẩn IEC 61131-5 chỉ quy định ngôn ngữ lập trình bậc thang (Ladder) cho PLC chứ không liên quan đến dịch vụ truyền thông mạng.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      246,
+      247
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T19",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong chuẩn CAN, khung yêu cầu từ xa (Remote Frame) có bit RTR = 0 (mức trội) nên luôn ưu tiên cao hơn khung dữ liệu (Data Frame).",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      165,
+      166
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T20",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong khung MAC Ethernet IEEE 802.3, trường dữ liệu có độ dài tối đa là 251 byte giống Foundation Fieldbus.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      228
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T21",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Chuẩn RS-422 cho phép nối tối đa 32 bộ phát và 32 bộ thu hoạt động luân phiên trên cùng một đường bus hai dây.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      90,
+      91
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T22",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Khung dữ liệu của hệ thống bus CAN 2.0A sử dụng mã định danh (Identifier) dài 29 bit.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      164
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T23",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Bộ lặp (Repeater) hoạt động ở Lớp 3 (Lớp mạng) và có khả năng định tuyến gói tin giữa các mạng khác giao thức.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      126,
+      129
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T24",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: DeviceNet hỗ trợ tối đa 127 nút mạng trên một đường bus và tốc độ truyền tối đa lên tới 12 Mbit/s.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      174,
+      176
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T25",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Kiểm tra bit chẵn lẻ một chiều (1D Parity) có thể phát hiện chắc chắn mọi trường hợp có 2 bit lỗi xảy ra đồng thời.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      70
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T26",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Phương pháp mã hóa bit NRZ có thể triệt tiêu hoàn toàn dòng một chiều nên rất phù hợp để đồng tải nguồn nuôi trên đường bus.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      78
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T27",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Chuẩn PROFIBUS-PA sử dụng cáp RS-485 với tốc độ truyền tối đa lên tới 12 Mbit/s.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      157
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T28",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong mạng Ethernet 100BASE-TX (Fast Ethernet), chiều dài tối đa của một đoạn cáp đôi dây xoắn Cat 5 là 500 m.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      233
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T29",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong phương pháp truy nhập bus CSMA/CA của CAN, trạm có mã định danh (Identifier) giá trị số lớn hơn sẽ luôn được ưu tiên giành quyền truy nhập trước.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      168
+    ],
+    "expected_keywords": []
+  },
+  {
+    "id": "T30",
+    "type": "true_false",
+    "category": "blind_tf",
+    "question": "Nhận định sau Đúng hay Sai: Trong cấu trúc giao diện mạng (Mục 3.2.1), bộ cách ly quang (optocoupler) có chức năng tăng điện áp đường truyền từ 5V lên 220V xoay chiều.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ],
+    "expected_book_pages": [
+      112,
+      113
+    ],
+    "expected_keywords": []
+  }
+]

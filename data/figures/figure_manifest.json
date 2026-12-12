@@ -1,0 +1,1442 @@
+[
+  {
+    "pdf_page": 18,
+    "book_page": 3,
+    "figures": [
+      {
+        "fig_id": "1.1",
+        "book_page": 3,
+        "pdf_page": 18,
+        "title": "Nối dây truyền thống (a) và nối mạng công nghiệp (b)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 20,
+    "book_page": 5,
+    "figures": [
+      {
+        "fig_id": "1.2",
+        "book_page": 5,
+        "pdf_page": 20,
+        "title": "Mô hình phân cấp chức năng công ty sản xuất công nghiệp"
+      }
+    ]
+  },
+  {
+    "pdf_page": 26,
+    "book_page": 11,
+    "figures": [
+      {
+        "fig_id": "2.1",
+        "book_page": 11,
+        "pdf_page": 26,
+        "title": "Vai trò của thông tin trong các hệ thống kỹ thuật"
+      }
+    ]
+  },
+  {
+    "pdf_page": 29,
+    "book_page": 14,
+    "figures": [
+      {
+        "fig_id": "2.2",
+        "book_page": 14,
+        "pdf_page": 29,
+        "title": "1 Một số dạng tín hiệu thông dụng"
+      }
+    ]
+  },
+  {
+    "pdf_page": 31,
+    "book_page": 16,
+    "figures": [
+      {
+        "fig_id": "2.3",
+        "book_page": 16,
+        "pdf_page": 31,
+        "title": "Nguyên tắc cơ bản của truyền thông"
+      }
+    ]
+  },
+  {
+    "pdf_page": 32,
+    "book_page": 17,
+    "figures": [
+      {
+        "fig_id": "2.4",
+        "book_page": 17,
+        "pdf_page": 32,
+        "title": "Ví dụ mã hóa bít"
+      }
+    ]
+  },
+  {
+    "pdf_page": 36,
+    "book_page": 21,
+    "figures": [
+      {
+        "fig_id": "2.5",
+        "book_page": 21,
+        "pdf_page": 36,
+        "title": "Truyền bit song song (a) và truyền bit nối tiếp (b)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 37,
+    "book_page": 22,
+    "figures": [
+      {
+        "fig_id": "2.6",
+        "book_page": 22,
+        "pdf_page": 37,
+        "title": "Nguyên tắc truyền bit nối tiếp"
+      }
+    ]
+  },
+  {
+    "pdf_page": 38,
+    "book_page": 23,
+    "figures": [
+      {
+        "fig_id": "2.7",
+        "book_page": 23,
+        "pdf_page": 38,
+        "title": "Truyền simplex, half-duplex và duplex"
+      }
+    ]
+  },
+  {
+    "pdf_page": 43,
+    "book_page": 28,
+    "figures": [
+      {
+        "fig_id": "2.8",
+        "book_page": 28,
+        "pdf_page": 43,
+        "title": "Các cấu trúc dạng bus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 45,
+    "book_page": 30,
+    "figures": [
+      {
+        "fig_id": "2.9",
+        "book_page": 30,
+        "pdf_page": 45,
+        "title": "Cầu trúc mạch vòng"
+      }
+    ]
+  },
+  {
+    "pdf_page": 46,
+    "book_page": 31,
+    "figures": [
+      {
+        "fig_id": "2.10",
+        "book_page": 31,
+        "pdf_page": 46,
+        "title": "Xử lý sự cố trong mạch vòng đúp"
+      },
+      {
+        "fig_id": "2.11",
+        "book_page": 31,
+        "pdf_page": 46,
+        "title": "Sử dụng bộ chuyển mạch by-pass trong mạch vòng"
+      }
+    ]
+  },
+  {
+    "pdf_page": 47,
+    "book_page": 32,
+    "figures": [
+      {
+        "fig_id": "2.12",
+        "book_page": 32,
+        "pdf_page": 47,
+        "title": "Cầu trúc hình sao"
+      }
+    ]
+  },
+  {
+    "pdf_page": 48,
+    "book_page": 33,
+    "figures": [
+      {
+        "fig_id": "2.13",
+        "book_page": 33,
+        "pdf_page": 48,
+        "title": "Cầu trúc cây"
+      }
+    ]
+  },
+  {
+    "pdf_page": 50,
+    "book_page": 35,
+    "figures": [
+      {
+        "fig_id": "2.14",
+        "book_page": 35,
+        "pdf_page": 50,
+        "title": "Dịch vụ có xác nhận và dịch vụ không xác nhận"
+      }
+    ]
+  },
+  {
+    "pdf_page": 54,
+    "book_page": 39,
+    "figures": [
+      {
+        "fig_id": "2.15",
+        "book_page": 39,
+        "pdf_page": 54,
+        "title": "Xử lý glao thức theo mô hình lớp"
+      }
+    ]
+  },
+  {
+    "pdf_page": 56,
+    "book_page": 41,
+    "figures": [
+      {
+        "fig_id": "2.16",
+        "book_page": 41,
+        "pdf_page": 56,
+        "title": "Mô hình qui chiếu ISO/OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 62,
+    "book_page": 47,
+    "figures": [
+      {
+        "fig_id": "2.17",
+        "book_page": 47,
+        "pdf_page": 62,
+        "title": "Ví dụ giao tiếp theo mô hình OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 64,
+    "book_page": 49,
+    "figures": [
+      {
+        "fig_id": "2.18",
+        "book_page": 49,
+        "pdf_page": 64,
+        "title": "So sánh TCP/IP với OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 71,
+    "book_page": 56,
+    "figures": [
+      {
+        "fig_id": "2.19",
+        "book_page": 56,
+        "pdf_page": 71,
+        "title": "Phân loại các phương pháp truy nhập bus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 72,
+    "book_page": 57,
+    "figures": [
+      {
+        "fig_id": "2.20",
+        "book_page": 57,
+        "pdf_page": 72,
+        "title": "Phương pháp chủ/tớ"
+      }
+    ]
+  },
+  {
+    "pdf_page": 73,
+    "book_page": 58,
+    "figures": [
+      {
+        "fig_id": "2.21",
+        "book_page": 58,
+        "pdf_page": 73,
+        "title": "Cải thiện trao đối dữ liệu giữa hai trạm tớ"
+      }
+    ]
+  },
+  {
+    "pdf_page": 74,
+    "book_page": 59,
+    "figures": [
+      {
+        "fig_id": "2.22",
+        "book_page": 59,
+        "pdf_page": 74,
+        "title": "Phương pháp TDMA"
+      }
+    ]
+  },
+  {
+    "pdf_page": 75,
+    "book_page": 60,
+    "figures": [
+      {
+        "fig_id": "2.23",
+        "book_page": 60,
+        "pdf_page": 75,
+        "title": "Hai dạng của phương pháp Token Passing"
+      }
+    ]
+  },
+  {
+    "pdf_page": 77,
+    "book_page": 62,
+    "figures": [
+      {
+        "fig_id": "2.24",
+        "book_page": 62,
+        "pdf_page": 77,
+        "title": "Truy nhập bus kết hợp nhiều chủ (Multi-Master)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 78,
+    "book_page": 63,
+    "figures": [
+      {
+        "fig_id": "2.25",
+        "book_page": 63,
+        "pdf_page": 78,
+        "title": "Minh họa phương pháp CSMA/CD"
+      }
+    ]
+  },
+  {
+    "pdf_page": 80,
+    "book_page": 65,
+    "figures": [
+      {
+        "fig_id": "2.26",
+        "book_page": 65,
+        "pdf_page": 80,
+        "title": "Minh họa phương pháp CSMA/CA"
+      }
+    ]
+  },
+  {
+    "pdf_page": 93,
+    "book_page": 78,
+    "figures": [
+      {
+        "fig_id": "2.27",
+        "book_page": 78,
+        "pdf_page": 93,
+        "title": "Må hóa bit NRZ và RZ"
+      }
+    ]
+  },
+  {
+    "pdf_page": 94,
+    "book_page": 79,
+    "figures": [
+      {
+        "fig_id": "2.28",
+        "book_page": 79,
+        "pdf_page": 94,
+        "title": "Mã hóa bit Manchester-II và AFP"
+      }
+    ]
+  },
+  {
+    "pdf_page": 95,
+    "book_page": 80,
+    "figures": [
+      {
+        "fig_id": "2.29",
+        "book_page": 80,
+        "pdf_page": 95,
+        "title": "Mã hóa dịch tần số FSK"
+      }
+    ]
+  },
+  {
+    "pdf_page": 97,
+    "book_page": 82,
+    "figures": [
+      {
+        "fig_id": "2.30",
+        "book_page": 82,
+        "pdf_page": 97,
+        "title": "Truyền dẫn không đối xứng (3 kênh, 4 dây dẫn)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 98,
+    "book_page": 83,
+    "figures": [
+      {
+        "fig_id": "2.31",
+        "book_page": 83,
+        "pdf_page": 98,
+        "title": "Truyền dẫn chênh lệch đối xứng (3 kênh, 7 dây dẫn)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 99,
+    "book_page": 84,
+    "figures": [
+      {
+        "fig_id": "2.32",
+        "book_page": 84,
+        "pdf_page": 99,
+        "title": "Điện áp chênh lệch đầu ra \\$V _ { \\mathrm { o b } }\\$ và điện áp lệch \\$V _ { \\mathrm { o s } }\\$"
+      },
+      {
+        "fig_id": "2.33",
+        "book_page": 84,
+        "pdf_page": 99,
+        "title": "Điện áp chế độ chung V_u và chênh lệch điện áp đất Vopb"
+      }
+    ]
+  },
+  {
+    "pdf_page": 100,
+    "book_page": 85,
+    "figures": [
+      {
+        "fig_id": "2.34",
+        "book_page": 85,
+        "pdf_page": 100,
+        "title": "Giao tiếp giữa hai máy tính thông qua Modem và RS-232"
+      }
+    ]
+  },
+  {
+    "pdf_page": 101,
+    "book_page": 86,
+    "figures": [
+      {
+        "fig_id": "2.35",
+        "book_page": 86,
+        "pdf_page": 101,
+        "title": "Qui định trạng thái logic của tín hiệu RS-232"
+      }
+    ]
+  },
+  {
+    "pdf_page": 103,
+    "book_page": 88,
+    "figures": [
+      {
+        "fig_id": "2.36",
+        "book_page": 88,
+        "pdf_page": 103,
+        "title": "Sơ đồ giắc cắm và chiều tín hiệu RS-232 loại DB-9"
+      }
+    ]
+  },
+  {
+    "pdf_page": 104,
+    "book_page": 89,
+    "figures": [
+      {
+        "fig_id": "2.37",
+        "book_page": 89,
+        "pdf_page": 104,
+        "title": "Sơ đồ giắc cắm RS-232 loại DB-25"
+      }
+    ]
+  },
+  {
+    "pdf_page": 105,
+    "book_page": 90,
+    "figures": [
+      {
+        "fig_id": "2.38",
+        "book_page": 90,
+        "pdf_page": 105,
+        "title": "Một số ví dụ ghép nối với RS-232"
+      }
+    ]
+  },
+  {
+    "pdf_page": 107,
+    "book_page": 92,
+    "figures": [
+      {
+        "fig_id": "2.39",
+        "book_page": 92,
+        "pdf_page": 107,
+        "title": "Sơ đồ bộ kích thích (driver) và bộ thu (receiver) RS-485"
+      }
+    ]
+  },
+  {
+    "pdf_page": 108,
+    "book_page": 93,
+    "figures": [
+      {
+        "fig_id": "2.40",
+        "book_page": 93,
+        "pdf_page": 108,
+        "title": "Qui định trạng thái logic của tín hiệu RS-485"
+      },
+      {
+        "fig_id": "2.41",
+        "book_page": 93,
+        "pdf_page": 108,
+        "title": "Định nghĩa một tải đơn vị"
+      }
+    ]
+  },
+  {
+    "pdf_page": 109,
+    "book_page": 94,
+    "figures": [
+      {
+        "fig_id": "2.42",
+        "book_page": 94,
+        "pdf_page": 109,
+        "title": "Quan hệ giữa tốc độ truyền và chiều dài dây dẫn tối đa trong RS-422/RS-485 sử dụng đôi dây xoẳn AWG 24"
+      }
+    ]
+  },
+  {
+    "pdf_page": 110,
+    "book_page": 95,
+    "figures": [
+      {
+        "fig_id": "2.43",
+        "book_page": 95,
+        "pdf_page": 110,
+        "title": "Cấu hình mạng RS-485 hai dây"
+      }
+    ]
+  },
+  {
+    "pdf_page": 111,
+    "book_page": 96,
+    "figures": [
+      {
+        "fig_id": "2.44",
+        "book_page": 96,
+        "pdf_page": 111,
+        "title": "Cầu hình mạng RS-485 sử dụng 4 dây"
+      }
+    ]
+  },
+  {
+    "pdf_page": 112,
+    "book_page": 97,
+    "figures": [
+      {
+        "fig_id": "2.45",
+        "book_page": 97,
+        "pdf_page": 112,
+        "title": "Các phương pháp chặn đầu cuối RS-485/RS-422"
+      }
+    ]
+  },
+  {
+    "pdf_page": 118,
+    "book_page": 103,
+    "figures": [
+      {
+        "fig_id": "3.1",
+        "book_page": 103,
+        "pdf_page": 118,
+        "title": "Dải tần của các phương tiện truyền dẫn tiêu biếu"
+      }
+    ]
+  },
+  {
+    "pdf_page": 119,
+    "book_page": 104,
+    "figures": [
+      {
+        "fig_id": "3.2",
+        "book_page": 104,
+        "pdf_page": 119,
+        "title": "Đôi dây xoắn và tác dụng trung hòa trường điện từ"
+      }
+    ]
+  },
+  {
+    "pdf_page": 120,
+    "book_page": 105,
+    "figures": [
+      {
+        "fig_id": "3.3",
+        "book_page": 105,
+        "pdf_page": 120,
+        "title": "Hai kiểu cáp đôi dây xoắn - STP và UTP"
+      }
+    ]
+  },
+  {
+    "pdf_page": 121,
+    "book_page": 106,
+    "figures": [
+      {
+        "fig_id": "3.4",
+        "book_page": 106,
+        "pdf_page": 121,
+        "title": "Cáp đôi dây xoắn STP (Siemens)"
+      },
+      {
+        "fig_id": "3.5",
+        "book_page": 106,
+        "pdf_page": 121,
+        "title": "Cấu tạo cáp đồng trục"
+      }
+    ]
+  },
+  {
+    "pdf_page": 122,
+    "book_page": 107,
+    "figures": [
+      {
+        "fig_id": "3.6",
+        "book_page": 107,
+        "pdf_page": 122,
+        "title": "Suy giảm đường truyền của đôi dây xoắn và cáp đồng trục"
+      }
+    ]
+  },
+  {
+    "pdf_page": 123,
+    "book_page": 108,
+    "figures": [
+      {
+        "fig_id": "3.7",
+        "book_page": 108,
+        "pdf_page": 123,
+        "title": "Nguyên tắc phản xạ toàn phần (n, > n2)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 124,
+    "book_page": 109,
+    "figures": [
+      {
+        "fig_id": "3.8",
+        "book_page": 109,
+        "pdf_page": 124,
+        "title": "Nguyên tắc làm việc của cáp quang"
+      }
+    ]
+  },
+  {
+    "pdf_page": 125,
+    "book_page": 110,
+    "figures": [
+      {
+        "fig_id": "3.9",
+        "book_page": 110,
+        "pdf_page": 125,
+        "title": "Ví dụ một sản phẩm cáp sợi thủy tinh"
+      }
+    ]
+  },
+  {
+    "pdf_page": 128,
+    "book_page": 113,
+    "figures": [
+      {
+        "fig_id": "3.10",
+        "book_page": 113,
+        "pdf_page": 128,
+        "title": "Phạm vi chức năng của các thành phần giao diện mạng"
+      }
+    ]
+  },
+  {
+    "pdf_page": 129,
+    "book_page": 114,
+    "figures": [
+      {
+        "fig_id": "3.11",
+        "book_page": 114,
+        "pdf_page": 129,
+        "title": "Cầu trúc tiêu biếu một bảng mạch giao diện bus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 131,
+    "book_page": 116,
+    "figures": [
+      {
+        "fig_id": "3.12",
+        "book_page": 116,
+        "pdf_page": 131,
+        "title": "·Giao diện bus cho PLC với module truyền thông"
+      },
+      {
+        "fig_id": "3.13",
+        "book_page": 116,
+        "pdf_page": 131,
+        "title": "Ví dụ sơ đồ bề mặt các module giao diện mạng"
+      }
+    ]
+  },
+  {
+    "pdf_page": 132,
+    "book_page": 117,
+    "figures": [
+      {
+        "fig_id": "3.14",
+        "book_page": 117,
+        "pdf_page": 132,
+        "title": "Sử dụng CPU tích hợp giao diện PROFIBUS-DP"
+      },
+      {
+        "fig_id": "3.15",
+        "book_page": 117,
+        "pdf_page": 132,
+        "title": "Ví dụ cấu hình mạng PLC hốn hợp"
+      }
+    ]
+  },
+  {
+    "pdf_page": 134,
+    "book_page": 119,
+    "figures": [
+      {
+        "fig_id": "3.16",
+        "book_page": 119,
+        "pdf_page": 134,
+        "title": "Card giao diện PROFIBUS CP5412 Siemens)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 135,
+    "book_page": 120,
+    "figures": [
+      {
+        "fig_id": "3.17",
+        "book_page": 120,
+        "pdf_page": 135,
+        "title": "Ghép nối PC với bus trường qua cống RS-232"
+      }
+    ]
+  },
+  {
+    "pdf_page": 136,
+    "book_page": 121,
+    "figures": [
+      {
+        "fig_id": "3.18",
+        "book_page": 121,
+        "pdf_page": 136,
+        "title": "Ghép nối vào/ra phân tán qua module giao diện DP"
+      },
+      {
+        "fig_id": "3.19",
+        "book_page": 121,
+        "pdf_page": 136,
+        "title": "Ghép nối thiết bị trường sử dụng DeviceNet module"
+      }
+    ]
+  },
+  {
+    "pdf_page": 137,
+    "book_page": 122,
+    "figures": [
+      {
+        "fig_id": "3.20",
+        "book_page": 122,
+        "pdf_page": 137,
+        "title": "Ghép nối thiết bị trường tích hợp giao diện DeviceNet"
+      },
+      {
+        "fig_id": "3.21",
+        "book_page": 122,
+        "pdf_page": 137,
+        "title": "Kích cỡ bản vi mạch giao diện nối bus trường so với đồng Euro (hình ảnh chụp sản phẩm của hãng Bürkert) 1"
+      }
+    ]
+  },
+  {
+    "pdf_page": 138,
+    "book_page": 123,
+    "figures": [
+      {
+        "fig_id": "3.22",
+        "book_page": 123,
+        "pdf_page": 138,
+        "title": "Quan hệ giữa các phần mềm trong hệ thống mạng"
+      }
+    ]
+  },
+  {
+    "pdf_page": 142,
+    "book_page": 127,
+    "figures": [
+      {
+        "fig_id": "3.23",
+        "book_page": 127,
+        "pdf_page": 142,
+        "title": "Repeater trong mô hình OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 143,
+    "book_page": 128,
+    "figures": [
+      {
+        "fig_id": "3.24",
+        "book_page": 128,
+        "pdf_page": 143,
+        "title": "Bridge trong mô hình OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 144,
+    "book_page": 129,
+    "figures": [
+      {
+        "fig_id": "3.25",
+        "book_page": 129,
+        "pdf_page": 144,
+        "title": "Router trong mô hình OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 145,
+    "book_page": 130,
+    "figures": [
+      {
+        "fig_id": "3.26",
+        "book_page": 130,
+        "pdf_page": 145,
+        "title": "Gateway trong mô hình OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 146,
+    "book_page": 131,
+    "figures": [
+      {
+        "fig_id": "3.27",
+        "book_page": 131,
+        "pdf_page": 146,
+        "title": "Một bộ nối PROFIBUS (Sub-D)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 147,
+    "book_page": 132,
+    "figures": [
+      {
+        "fig_id": "3.28",
+        "book_page": 132,
+        "pdf_page": 147,
+        "title": "Nguyên tắc làm việc của bộ chia và bộ chuyển mạch"
+      }
+    ]
+  },
+  {
+    "pdf_page": 150,
+    "book_page": 135,
+    "figures": [
+      {
+        "fig_id": "4.1",
+        "book_page": 135,
+        "pdf_page": 150,
+        "title": "Kiển trúc glao thức của PROFIBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 154,
+    "book_page": 139,
+    "figures": [
+      {
+        "fig_id": "4.2",
+        "book_page": 139,
+        "pdf_page": 154,
+        "title": "Cầu hình Multi-Master trong PROFIBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 156,
+    "book_page": 141,
+    "figures": [
+      {
+        "fig_id": "4.3",
+        "book_page": 141,
+        "pdf_page": 156,
+        "title": "Các dịch vụ truyền dữ liệu PROFIBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 158,
+    "book_page": 143,
+    "figures": [
+      {
+        "fig_id": "4.4",
+        "book_page": 143,
+        "pdf_page": 158,
+        "title": "Ký tự khung UART sử dụng trong PROFIBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 159,
+    "book_page": 144,
+    "figures": [
+      {
+        "fig_id": "4.5",
+        "book_page": 144,
+        "pdf_page": 159,
+        "title": "Kiến trúc FMS trong mô hình OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 163,
+    "book_page": 148,
+    "figures": [
+      {
+        "fig_id": "4.6",
+        "book_page": 148,
+        "pdf_page": 163,
+        "title": "Các kiểu quan hệ giao tiếp PROFIBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 169,
+    "book_page": 154,
+    "figures": [
+      {
+        "fig_id": "4.7",
+        "book_page": 154,
+        "pdf_page": 169,
+        "title": "Nguyên tắc trao đổi dữ liệu tuần hoàn Master/Slave"
+      }
+    ]
+  },
+  {
+    "pdf_page": 171,
+    "book_page": 156,
+    "figures": [
+      {
+        "fig_id": "4.8",
+        "book_page": 156,
+        "pdf_page": 171,
+        "title": "Giao tiếp trực tiếp giữa các trạm tớ"
+      }
+    ]
+  },
+  {
+    "pdf_page": 173,
+    "book_page": 158,
+    "figures": [
+      {
+        "fig_id": "4.9",
+        "book_page": 158,
+        "pdf_page": 173,
+        "title": "Cấu hình ghép nối PROFIBUS-DP/PA"
+      }
+    ]
+  },
+  {
+    "pdf_page": 177,
+    "book_page": 162,
+    "figures": [
+      {
+        "fig_id": "4.10",
+        "book_page": 162,
+        "pdf_page": 177,
+        "title": "Phạm vi định nghĩa của CAN trong mô hình OSI"
+      }
+    ]
+  },
+  {
+    "pdf_page": 180,
+    "book_page": 165,
+    "figures": [
+      {
+        "fig_id": "4.11",
+        "book_page": 165,
+        "pdf_page": 180,
+        "title": "Cấu trúc khung dữ liệu ở CAN"
+      }
+    ]
+  },
+  {
+    "pdf_page": 182,
+    "book_page": 167,
+    "figures": [
+      {
+        "fig_id": "4.12",
+        "book_page": 167,
+        "pdf_page": 182,
+        "title": "Cầu trúc khung lỗi ở CAN"
+      }
+    ]
+  },
+  {
+    "pdf_page": 183,
+    "book_page": 168,
+    "figures": [
+      {
+        "fig_id": "4.13",
+        "book_page": 168,
+        "pdf_page": 183,
+        "title": "Cầu trúc khung quá tải ở CAN"
+      }
+    ]
+  },
+  {
+    "pdf_page": 191,
+    "book_page": 176,
+    "figures": [
+      {
+        "fig_id": "4.14",
+        "book_page": 176,
+        "pdf_page": 191,
+        "title": "Mô hình đối tượng một trạm thiết bị DeviceNet"
+      }
+    ]
+  },
+  {
+    "pdf_page": 192,
+    "book_page": 177,
+    "figures": [
+      {
+        "fig_id": "4.15",
+        "book_page": 177,
+        "pdf_page": 192,
+        "title": "Nguyên tắc định địa chỉ thuộc tính và dịch vụ DeviceNet"
+      }
+    ]
+  },
+  {
+    "pdf_page": 199,
+    "book_page": 184,
+    "figures": [
+      {
+        "fig_id": "4.16",
+        "book_page": 184,
+        "pdf_page": 199,
+        "title": "Chu trình yêu cầu-đáp ứng Modbus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 201,
+    "book_page": 186,
+    "figures": [
+      {
+        "fig_id": "4.17",
+        "book_page": 186,
+        "pdf_page": 201,
+        "title": "Khung thông báo Modbus chế độ ASCII"
+      }
+    ]
+  },
+  {
+    "pdf_page": 202,
+    "book_page": 187,
+    "figures": [
+      {
+        "fig_id": "4.18",
+        "book_page": 187,
+        "pdf_page": 202,
+        "title": "Khung thông báo Modbus chế độ RTU"
+      }
+    ]
+  },
+  {
+    "pdf_page": 206,
+    "book_page": 191,
+    "figures": [
+      {
+        "fig_id": "4.19",
+        "book_page": 191,
+        "pdf_page": 206,
+        "title": "Khung thông báo Modbus trên Modbus Plus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 209,
+    "book_page": 194,
+    "figures": [
+      {
+        "fig_id": "4.20",
+        "book_page": 194,
+        "pdf_page": 209,
+        "title": "Kiến trúc glao thức INTERBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 210,
+    "book_page": 195,
+    "figures": [
+      {
+        "fig_id": "4.21",
+        "book_page": 195,
+        "pdf_page": 210,
+        "title": "Cấu trúc mạng INTERBUS tiêu biếu"
+      }
+    ]
+  },
+  {
+    "pdf_page": 212,
+    "book_page": 197,
+    "figures": [
+      {
+        "fig_id": "4.22",
+        "book_page": 197,
+        "pdf_page": 212,
+        "title": "Nguyên tắc làm việc của INTERBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 213,
+    "book_page": 198,
+    "figures": [
+      {
+        "fig_id": "4.23",
+        "book_page": 198,
+        "pdf_page": 213,
+        "title": "Giao thức truyền INTERBUS"
+      }
+    ]
+  },
+  {
+    "pdf_page": 214,
+    "book_page": 199,
+    "figures": [
+      {
+        "fig_id": "4.24",
+        "book_page": 199,
+        "pdf_page": 214,
+        "title": "Cấu trúc khung glao thức INTERBUS (lớp 2)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 215,
+    "book_page": 200,
+    "figures": [
+      {
+        "fig_id": "4.25",
+        "book_page": 200,
+        "pdf_page": 215,
+        "title": "Cấu trúc bức điện INTERBUS (lớp 1)"
+      }
+    ]
+  },
+  {
+    "pdf_page": 219,
+    "book_page": 204,
+    "figures": [
+      {
+        "fig_id": "4.26",
+        "book_page": 204,
+        "pdf_page": 219,
+        "title": "Ghép nối cảm biến và cơ cấu chấp hành số với AS-i"
+      }
+    ]
+  },
+  {
+    "pdf_page": 220,
+    "book_page": 205,
+    "figures": [
+      {
+        "fig_id": "4.27",
+        "book_page": 205,
+        "pdf_page": 220,
+        "title": "Nguyên tắc ghép nối thiết bị trong một hệ AS-1"
+      }
+    ]
+  },
+  {
+    "pdf_page": 221,
+    "book_page": 206,
+    "figures": [
+      {
+        "fig_id": "4.28",
+        "book_page": 206,
+        "pdf_page": 221,
+        "title": "Ví dụ cấu hình mạng AS-i"
+      }
+    ]
+  },
+  {
+    "pdf_page": 223,
+    "book_page": 208,
+    "figures": [
+      {
+        "fig_id": "4.29",
+        "book_page": 208,
+        "pdf_page": 223,
+        "title": "Cấu trúc bức điện AS-i"
+      },
+      {
+        "fig_id": "4.30",
+        "book_page": 208,
+        "pdf_page": 223,
+        "title": "Cấu trúc các lệnh gọi từ trạm chủ AS-i"
+      }
+    ]
+  },
+  {
+    "pdf_page": 224,
+    "book_page": 209,
+    "figures": [
+      {
+        "fig_id": "4.31",
+        "book_page": 209,
+        "pdf_page": 224,
+        "title": "Mã hóa đường truyền AS-i sử dụng phương pháp APM"
+      }
+    ]
+  },
+  {
+    "pdf_page": 228,
+    "book_page": 213,
+    "figures": [
+      {
+        "fig_id": "4.32",
+        "book_page": 213,
+        "pdf_page": 228,
+        "title": "Kiến trúc glao thức Foundation Fieldbus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 229,
+    "book_page": 214,
+    "figures": [
+      {
+        "fig_id": "4.33",
+        "book_page": 214,
+        "pdf_page": 229,
+        "title": "Các cầu trúc mạng Foundation Fieldbus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 230,
+    "book_page": 215,
+    "figures": [
+      {
+        "fig_id": "4.34",
+        "book_page": 215,
+        "pdf_page": 230,
+        "title": "Các tín hiệu trong mạng Foundation Fieldbus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 232,
+    "book_page": 217,
+    "figures": [
+      {
+        "fig_id": "4.35",
+        "book_page": 217,
+        "pdf_page": 232,
+        "title": "Các cơ chế giao tiếp trong Foundation Fieldbus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 233,
+    "book_page": 218,
+    "figures": [
+      {
+        "fig_id": "4.36",
+        "book_page": 218,
+        "pdf_page": 233,
+        "title": "Cấu trúc bức điện trong Foundation Fieldbus"
+      },
+      {
+        "fig_id": "4.37",
+        "book_page": 218,
+        "pdf_page": 233,
+        "title": "Mã hóa các ô khởi đầu và ngăn cách trong bức điện Foundation Fieldbus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 235,
+    "book_page": 220,
+    "figures": [
+      {
+        "fig_id": "4.38",
+        "book_page": 220,
+        "pdf_page": 235,
+        "title": "Các thiết bị trường ảo tiêu biếu trong Foundation Fieldbus"
+      }
+    ]
+  },
+  {
+    "pdf_page": 237,
+    "book_page": 222,
+    "figures": [
+      {
+        "fig_id": "4.39",
+        "book_page": 222,
+        "pdf_page": 237,
+        "title": "Ví dụ các khối chức năng trong một vòng kín điều khiến"
+      }
+    ]
+  },
+  {
+    "pdf_page": 238,
+    "book_page": 223,
+    "figures": [
+      {
+        "fig_id": "4.40",
+        "book_page": 223,
+        "pdf_page": 238,
+        "title": "Mô tả các khối chức năng ứng dụng"
+      }
+    ]
+  },
+  {
+    "pdf_page": 239,
+    "book_page": 224,
+    "figures": [
+      {
+        "fig_id": "4.41",
+        "book_page": 224,
+        "pdf_page": 239,
+        "title": "Ethernet/IEEE 802.3 trong tập chuẩn IEEE 802"
+      }
+    ]
+  },
+  {
+    "pdf_page": 241,
+    "book_page": 226,
+    "figures": [
+      {
+        "fig_id": "4.42",
+        "book_page": 226,
+        "pdf_page": 241,
+        "title": "Ba kiếu mạng Ethernet với cáp đồng trục và đôi dây xoắn"
+      }
+    ]
+  },
+  {
+    "pdf_page": 243,
+    "book_page": 228,
+    "figures": [
+      {
+        "fig_id": "4.43",
+        "book_page": 228,
+        "pdf_page": 243,
+        "title": "Cấu trúc khung MAC theo IEEE 802.3/Ethernet"
+      }
+    ]
+  },
+  {
+    "pdf_page": 246,
+    "book_page": 231,
+    "figures": [
+      {
+        "fig_id": "4.44",
+        "book_page": 231,
+        "pdf_page": 246,
+        "title": "Hiệu suất đường truyền Ethernet 10 Mbit/s"
+      }
+    ]
+  },
+  {
+    "pdf_page": 247,
+    "book_page": 232,
+    "figures": [
+      {
+        "fig_id": "4.45",
+        "book_page": 232,
+        "pdf_page": 247,
+        "title": "Sử dụng bộ lặp trong mạng LAN 802.3 chuyển mạch"
+      }
+    ]
+  },
+  {
+    "pdf_page": 250,
+    "book_page": 235,
+    "figures": [
+      {
+        "fig_id": "4.46",
+        "book_page": 235,
+        "pdf_page": 250,
+        "title": "Kiến trúc giao thức HSE"
+      }
+    ]
+  },
+  {
+    "pdf_page": 251,
+    "book_page": 236,
+    "figures": [
+      {
+        "fig_id": "4.47",
+        "book_page": 236,
+        "pdf_page": 251,
+        "title": "Một cấu hình dự phòng HSE tiêu biểu"
+      }
+    ]
+  },
+  {
+    "pdf_page": 262,
+    "book_page": 247,
+    "figures": [
+      {
+        "fig_id": "5.1",
+        "book_page": 247,
+        "pdf_page": 262,
+        "title": "Mô hình giao tiếp mạng theo IEC 61131"
+      }
+    ]
+  },
+  {
+    "pdf_page": 266,
+    "book_page": 251,
+    "figures": [
+      {
+        "fig_id": "5.2",
+        "book_page": 251,
+        "pdf_page": 266,
+        "title": "Kiến trúc sơ lược của OPC"
+      }
+    ]
+  },
+  {
+    "pdf_page": 267,
+    "book_page": 252,
+    "figures": [
+      {
+        "fig_id": "5.3",
+        "book_page": 252,
+        "pdf_page": 267,
+        "title": "OPC Custom Interfaces"
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+# Exclude local dev/experiment files from production Docker image
+.venv/
+.git/
+__pycache__/
+*.pyc
+*.pyo
+*.zip
+*.pdf
+notebooks/
+logs/
+data/ocr_raw/
+data/cleaned/book_clean.md
+data/cleaned/pages_clean.json
+data/cleaned/chunks.jsonl
+data/train/
+models_cache/qwen25_7b_raft_lora/
+models_cache/qwen25_7b_raft_lora_v2/
+models_cache/qwen25_7b_raft_lora_v3/
+models_cache/Qwen2.5-7B-Instruct/
+models_cache/models--AITeamVN--Vietnamese_Embedding/
+models_cache/.locks/
+doc_plan/

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "S01",
+    "type": "single",
+    "question": "Câu 1. (Chọn 1 đáp án) Trong mô hình phân cấp chức năng của một công ty sản xuất công nghiệp, thứ tự các cấp mạng đi từ dưới lên trên là gì?",
+    "options": [
+      "A) Bus hệ thống → Bus trường → Mạng công ty → Mạng xí nghiệp",
+      "B) Mạng xí nghiệp → Bus trường → Mạng công ty → Bus hệ thống",
+      "C) Mạng công ty → Mạng xí nghiệp → Bus hệ thống → Bus trường",
+      "D) Bus trường → Bus hệ thống → Mạng xí nghiệp → Mạng công ty"
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "S02",
+    "type": "multi",
+    "question": "Câu 2. (Chọn nhiều đáp án) Những hệ thống nào sau đây thuộc nhóm bus trường hoặc bus cảm biến/chấp hành được sử dụng rộng rãi?",
+    "options": [
+      "A) PROFIBUS, INTERBUS, CAN",
+      "B) ATM, FDDI, IPX/SPX",
+      "C) Modbus, ControlNet, WorldFIP",
+      "D) Foundation Fieldbus, DeviceNet, AS-i"
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "id": "S03",
+    "type": "single",
+    "question": "Câu 3. (Chọn 1 đáp án) Thời gian bit (hay chu kỳ bit TB) được xác định như thế nào theo tốc độ bit v?",
+    "options": [
+      "A) TB = 1 / v",
+      "B) TB = v²",
+      "C) TB = 2 · v",
+      "D) TB = √v"
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "S04",
+    "type": "math",
+    "question": "Câu 4. (Chọn 1 đáp án) Một tuyến cáp truyền thông công nghiệp dùng cáp cách điện Polyethylen (ε = 2,3) có chiều dài l = 600 m, tốc độ truyền bit v = 500 kbit/s (mỗi nhịp truyền 1 bit). Tỷ số giữa thời gian lan truyền tín hiệu trên toàn tuyến (TS) và chu kỳ của một bit (TB) bằng bao nhiêu?",
+    "options": [
+      "A) 0,15 (nghĩa là TS = 0,3 μs và TB = 2 μs)",
+      "B) 3,0 (nghĩa là TS = 6 μs và TB = 2 μs)",
+      "C) 1,5 (nghĩa là TS = 3 μs và TB = 2 μs)",
+      "D) 0,5 (nghĩa là TS = 1 μs và TB = 2 μs)"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "S05",
+    "type": "single",
+    "question": "Câu 5. (Chọn 1 đáp án) Trong mô hình tham chiếu OSI, chức năng hay dịch vụ của một hệ thống truyền thông được chia thành bao nhiêu lớp?",
+    "options": [
+      "A) 5 lớp",
+      "B) 3 lớp",
+      "C) 4 lớp",
+      "D) 7 lớp"
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "S06",
+    "type": "multi",
+    "question": "Câu 6. (Chọn nhiều đáp án) Trong kiến trúc TCP/IP, những giao thức nào sau đây thuộc về Lớp ứng dụng?",
+    "options": [
+      "A) SNMP (Simple Network Management Protocol) và DNS (Domain Name Service)",
+      "B) SMTP (Simple Mail Transfer Protocol)",
+      "C) FTP (File Transfer Protocol) và TELNET",
+      "D) ARP, RARP và ICMP"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "S07",
+    "type": "single",
+    "question": "Câu 7. (Chọn 1 đáp án) Khoảng cách Hamming của phương pháp kiểm tra bằng bit chẵn lẻ một chiều (1D parity bit) luôn bằng bao nhiêu?",
+    "options": [
+      "A) 6",
+      "B) 1",
+      "C) 2",
+      "D) 4"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "S08",
+    "type": "single",
+    "question": "Câu 8. (Chọn 1 đáp án) Loại cáp điện nào được sử dụng phổ biến nhất trong các hệ thống bus trường hiện nay nhờ giá thành hợp lý và dễ lắp đặt?",
+    "options": [
+      "A) Đôi dây xoắn (Twisted pair)",
+      "B) Thanh cái đồng trần không bọc cách điện",
+      "C) Cáp đồng trục băng rộng đường kính lớn",
+      "D) Cáp quang sợi thủy tinh đơn chế độ (SMF)"
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "S09",
+    "type": "true_false",
+    "question": "Câu 9. (Đúng/sai) Mạng truyền thông công nghiệp sử dụng kỹ thuật truyền thông số và truyền bit nối tiếp để ghép nối các thiết bị công nghiệp.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ]
+  },
+  {
+    "id": "S10",
+    "type": "true_false",
+    "question": "Câu 10. (Đúng/sai) Đối tượng giao tiếp của mạng truyền thông công nghiệp bao gồm cả con người và các thiết bị kỹ thuật, trong đó tiếng nói và hình ảnh là dạng thông tin chủ yếu.",
+    "options": [
+      "Đúng",
+      "Sai"
+    ],
+    "answer": [
+      "Sai"
+    ]
+  }
+]

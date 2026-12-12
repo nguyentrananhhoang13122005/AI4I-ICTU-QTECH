@@ -1,0 +1,5 @@
+# Self-contained vLLM image with ICTU.QTech Qwen3-4B-Instruct-2507 RAFT QLoRA adapter baked inside!
+# Full pipeline params: 0.568B (Embed) + 0.568B (Rerank) + 4.022B (Qwen3-4B) = 5.16B <= 7.0B.
+FROM vllm/vllm-openai:latest
+
+COPY models_cache/qwen3_4b_2507_raft_lora /models/raft_lora
