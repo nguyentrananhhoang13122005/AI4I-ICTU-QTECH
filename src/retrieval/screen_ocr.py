@@ -54,13 +54,26 @@ def _clean_ocr_text(raw: str) -> str:
     lines = [ln.strip() for ln in raw.splitlines()]
     lines = [ln for ln in lines if ln]
     text = "\n".join(lines)
-    # Fix common OCR confusions on option bullets & industrial math symbols
-    text = re.sub(r"(?m)^[|\[\(\s]*[©¢]\s*([\)\.\:])\s*", r"C\1 ", text)
-    text = re.sub(r"(\s+)[©¢]\s*([\)\.\:])\s*", r"\nC\2 ", text)
+    # Fix common OCR confusions on option bullets (C -> ©/¢/€/Œ€/Cc) & industrial math symbols
+    c_bullet = r"(?:©|¢|€|Œ€?|Cc)"
+    text = re.sub(rf"(?m)^[|\[\(\s]*{c_bullet}\s*([\)\.\:])\s*", r"C\1 ", text)
+    text = re.sub(rf"(\s+){c_bullet}\s*([\)\.\:])\s*", r"\nC\2 ", text)
     text = re.sub(r"(?m)^[|\[\(\s]*([A-Da-d])\s*([\)\.\:])\s*", r"\1\2 ", text)
+
+    # Split 2-column / horizontal options onto separate lines (e.g. "A. 100 m B. 200 m", "C. 500 m D. 800 m")
+    out_lines = []
+    for ln in text.splitlines():
+        if re.match(r"^[Aa]\s*[\)\.\:]\s+", ln):
+            ln = re.sub(r"\s+(?=[BbCcDd]\s*[\)\.\:]\s+)", "\n", ln)
+        elif re.match(r"^[Cc]\s*[\)\.\:]\s+", ln):
+            ln = re.sub(r"\s+(?=[Dd]\s*[\)\.\:]\s+)", "\n", ln)
+        out_lines.append(ln)
+    text = "\n".join(out_lines)
+
     text = re.sub(r"\(\s*[©¢c]\s*=", "(ε =", text)
     text = re.sub(r"\|\s*=\s*(\d)", r"l = \1", text)
     text = re.sub(r"(\d)\s*Hs\b", r"\1 µs", text)
+    text = re.sub(r"\bx4p\s*xỉ\b", "xấp xỉ", text, flags=re.I)
     return text.strip()
 
 
