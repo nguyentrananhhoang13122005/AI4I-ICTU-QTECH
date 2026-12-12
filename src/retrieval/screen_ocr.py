@@ -55,10 +55,12 @@ def _clean_ocr_text(raw: str) -> str:
     lines = [ln for ln in lines if ln]
     text = "\n".join(lines)
     # Fix common OCR confusions on option bullets & industrial math symbols
-    text = re.sub(r"(?m)^[|\[\(\s]*[¢c]\s*([\)\.\:])\s*", r"c\1 ", text)
+    text = re.sub(r"(?m)^[|\[\(\s]*[©¢]\s*([\)\.\:])\s*", r"C\1 ", text)
+    text = re.sub(r"(\s+)[©¢]\s*([\)\.\:])\s*", r"\nC\2 ", text)
     text = re.sub(r"(?m)^[|\[\(\s]*([A-Da-d])\s*([\)\.\:])\s*", r"\1\2 ", text)
-    text = re.sub(r"\(\s*[¢c]\s*=", "(ε =", text)
+    text = re.sub(r"\(\s*[©¢c]\s*=", "(ε =", text)
     text = re.sub(r"\|\s*=\s*(\d)", r"l = \1", text)
+    text = re.sub(r"(\d)\s*Hs\b", r"\1 µs", text)
     return text.strip()
 
 
