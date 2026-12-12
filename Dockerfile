@@ -18,6 +18,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
+# 100% Offline Vietnamese + English Screen-Capture OCR (~2M params = 0.002B, 0 VRAM, ~0.4s CPU)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tesseract-ocr tesseract-ocr-vie tesseract-ocr-eng \
+    && pip install --no-cache-dir pytesseract>=0.3.10 \
+    && rm -rf /var/lib/apt/lists/*
+
 # Copy ONLY clean production code, pre-built offline indices, and offline weights
 COPY src/ /app/src/
 COPY scripts/ /app/scripts/

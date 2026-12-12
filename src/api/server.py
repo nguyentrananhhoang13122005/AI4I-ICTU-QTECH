@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from src.harness.solver import LocalOpenAIClient, LocalTransformersClient, RAGHarnessSolver
 from src.retrieval.retriever import HybridRetriever
+from src.retrieval.screen_ocr import ScreenQuestionOCR
 from src.retrieval.visual_matcher import VisualFigureMatcher
 
 os.environ["HF_HUB_OFFLINE"] = "1"
@@ -15,6 +16,7 @@ app = FastAPI(title="ICTU.QTech — AI4Industry 2026 Offline RAG Harness (Port 9
 
 _solver: Optional[RAGHarnessSolver] = None
 _visual_matcher: Optional[VisualFigureMatcher] = None
+_screen_ocr: Optional[ScreenQuestionOCR] = None
 
 
 def get_visual_matcher() -> VisualFigureMatcher:
@@ -22,6 +24,13 @@ def get_visual_matcher() -> VisualFigureMatcher:
     if _visual_matcher is None:
         _visual_matcher = VisualFigureMatcher()
     return _visual_matcher
+
+
+def get_screen_ocr() -> ScreenQuestionOCR:
+    global _screen_ocr
+    if _screen_ocr is None:
+        _screen_ocr = ScreenQuestionOCR()
+    return _screen_ocr
 
 
 def get_solver() -> RAGHarnessSolver:
@@ -115,14 +124,18 @@ WEB_UI_HTML = r"""<!DOCTYPE html>
     </div>
 
     <div id="imgZone" class="img-zone">
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;align-items:center;gap:10px;flex:1;">
         <img id="imgPreview" class="img-thumb" style="display:none;" />
         <div>
-          <div style="font-size:13px;font-weight:600;color:#e2e8f0;">📷 Câu hỏi có hình vẽ? Bấm <kbd>Ctrl+V</kbd> để dán ảnh cắt từ màn hình</div>
-          <div id="imgStatus" style="font-size:12px;color:#94a3b8;">100% Offline OpenCV SIFT (0 VRAM, ~0.4s) → tự nhận diện Hình X.Y & Trang sách!</div>
+          <div style="font-size:13px;font-weight:600;color:#e2e8f0;">📷 Chụp ảnh câu hỏi trên Meet (<kbd>Win+Shift+S</kbd>) → bấm <kbd>Ctrl+V</kbd> ngay tại đây!</div>
+          <div id="imgStatus" style="font-size:12px;color:#94a3b8;">Chế độ mặc định: OCR Tiếng Việt 100% Offline (~0.4s, 0.002B) → tự điền câu hỏi & A/B/C/D để bạn kiểm tra nhanh!</div>
         </div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="pasteMode" style="width:auto;padding:7px 10px;font-size:13px;">
+          <option value="ocr">📝 OCR đọc chữ câu hỏi Meet</option>
+          <option value="figure">🔍 Khớp hình vẽ trong sách</option>
+        </select>
         <input type="file" id="imgFile" accept="image/*" style="display:none;" onchange="handleFileSelect(event)" />
         <button type="button" class="sec" style="padding:7px 12px;font-size:13px;" onclick="document.getElementById('imgFile').click()">Chọn file ảnh</button>
         <button type="button" id="btnClearImg" class="sec" style="padding:7px 12px;font-size:13px;display:none;" onclick="clearImage()">Xóa ảnh</button>
@@ -171,13 +184,40 @@ WEB_UI_HTML = r"""<!DOCTYPE html>
 let pastedImageBase64 = null;
 
 async function setImageDataUrl(dataUrl, label){
-  pastedImageBase64 = dataUrl;
+  const mode = (document.getElementById('pasteMode') || {}).value || 'ocr';
   const prev = document.getElementById('imgPreview');
   prev.src = dataUrl;
   prev.style.display = 'block';
   document.getElementById('imgZone').classList.add('has-img');
-  document.getElementById('imgStatus').textContent = 'Đã gắn ảnh: ' + label + ' — đang nhận diện hình trong sách...';
   document.getElementById('btnClearImg').style.display = 'inline-block';
+
+  if(mode === 'ocr'){
+    pastedImageBase64 = null; // Text screenshot only; do NOT attach as textbook figure
+    document.getElementById('imgStatus').textContent = 'Đang OCR đọc chữ tiếng Việt từ ảnh (' + label + ')...';
+    try {
+      const r = await fetch('/ocr_question', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({image_base64: dataUrl})
+      });
+      const res = await r.json();
+      if(res.ok && res.text){
+        document.getElementById('quickPaste').value = res.text;
+        parseQuickPaste();
+        document.getElementById('imgStatus').innerHTML =
+          '<span style="color:#6ee7b7;font-weight:600;">✓ Đã OCR xong trong ' + res.latency_ms +
+          'ms! Hãy liếc kiểm tra nhanh các ô bên dưới rồi bấm Ctrl+Enter để giải.</span>';
+      } else {
+        document.getElementById('imgStatus').textContent = '⚠️ OCR chưa đọc được chữ: ' + (res.error || 'ảnh mờ/trống');
+      }
+    } catch(e){
+      document.getElementById('imgStatus').textContent = '⚠️ Lỗi gọi /ocr_question: ' + e;
+    }
+    return;
+  }
+
+  pastedImageBase64 = dataUrl;
+  document.getElementById('imgStatus').textContent = 'Đã gắn ảnh: ' + label + ' — đang nhận diện hình trong sách...';
   try {
     const r = await fetch('/match_image', {
       method: 'POST',
@@ -250,9 +290,10 @@ function syncOptionLayout(){
 function parseQuickPaste(){
   const raw = document.getElementById('quickPaste').value.trim();
   if(!raw) return;
-  // Normalize inline options like "a) 10BASE-T b) 10BASE2" or "A. ...  B. ..." onto separate lines
+  // Normalize inline options like "a) 10BASE-T b) 10BASE2" or "A. Đúng B. Sai" onto separate lines
   let normalized = raw.replace(/(\s{2,}|\t+)(?=[A-Da-d]\s*[\)\.\:\-]\s+)/g, '\n');
   normalized = normalized.replace(/(\s+)(?=[A-Da-d]\)\s+)/g, '\n');
+  normalized = normalized.replace(/(\s+)(?=[Bb]\.\s*(?:Đúng|Sai|True|False))/g, '\n');
   const lines = normalized.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   let qLines = [], opts = {A:'', B:'', C:'', D:''}, cur = null;
   for(const ln of lines){
@@ -406,6 +447,7 @@ def web_ui():
 @app.get("/health")
 def health():
     vm = get_visual_matcher()
+    ocr = get_screen_ocr()
     return {
         "status": "ok",
         "team": "ICTU.QTech",
@@ -413,7 +455,13 @@ def health():
         "offline": True,
         "visual_matcher_loaded": vm.loaded,
         "visual_figure_pages": len(vm.entries),
+        "screen_ocr_available": ocr.available,
     }
+
+
+@app.post("/ocr_question")
+def ocr_question(req: ImageMatchRequest):
+    return get_screen_ocr().ocr_base64(req.image_base64)
 
 
 @app.post("/match_image")
