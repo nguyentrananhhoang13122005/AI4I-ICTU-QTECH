@@ -1,48 +1,33 @@
-# Hướng dẫn Triển khai & Kiểm chứng 100% Offline (AI4Industry Challenge 2026)
+# Hướng dẫn Triển khai & Kiểm chứng 100% Offline — Đội `ICTU.QTech` (Port `9014`)
 
-## 1. Thành phần đóng gói sạch trong Docker Image (`ai4i-rag-harness:2026`)
-Nhờ file `.dockerignore`, toàn bộ file nháp/notebook/log thử nghiệm đều bị loại bỏ. Image sản phẩm chỉ chứa đúng các thành phần cần thiết:
-- **Mã nguồn lõi (`src/`, `scripts/predict.py`):** Hybrid Retriever (BM25 + FAISS + Cross-Encoder Reranker), Router 4 dạng câu hỏi, Python Calculator Sandbox (13 hàm công thức chuẩn), FastAPI Server & CLI suy luận.
-- **Tri thức & Chỉ mục Offline (`data/index/`, `data/cleaned/parents.json`, `data/compiled/`):** 1.070 đoạn con + 276 trang cha (271 trang giáo trình đã chuẩn hóa + Compiled KB v2).
-- **Trọng số Offline (`models_cache/`):**
-  - `AITeamVN/Vietnamese_Embedding` (đã cache cục bộ)
-  - `AITeamVN/Vietnamese_Reranker` (đã cache cục bộ)
-  - `qwen25_7b_raft_lora_v2` (Adapter RAFT QLoRA v2 cho `Qwen/Qwen2.5-7B-Instruct`, đạt **29/30 = 96.7%** trên Golden Set)
+## 1. Thành phần đóng gói tự khép kín trên Docker Hub (`hoang30`)
+Toàn bộ trọng số, chỉ mục và mã nguồn lõi đều được đóng gói sẵn trong **2 Docker image công khai** (tổng pipeline inference = **`5.16B ≤ 7.0B`**, 0% kết nối Internet lúc chạy):
+- **`hoang30/ictu-qtech-vllm:2026` (`Dockerfile.vllm`):**
+  - `vLLM` (`bfloat16`, `--enable-prefix-caching`) + `Qwen/Qwen3-4B-Instruct-2507` (`4.022B`, Non-Thinking, Apache-2.0) + adapter **RAFT QLoRA (`qwen3_4b_2507_raft_lora`, 118 MB)** đóng gói sẵn.
+- **`hoang30/ictu-qtech-rag:2026` (`Dockerfile`):**
+  - Mã nguồn lõi (`src/`): Hybrid Retriever (BM25 + FAISS + Reranker), Router 4 dạng, AST Python Calculator Sandbox (13 hàm công thức), **OpenCV SIFT Visual Matcher (`0B`)**, **Tesseract Screen-Capture OCR (`vie+eng`, `0.002B`)**, FastAPI + Web UI Port **`9014`**.
+  - Tri thức & Chỉ mục Offline (`data/`): **1.185 chunks** (271 trang giáo trình + Compiled KB v2 + 125 Hình vẽ VLM) + `visual_figures.pkl` (115 trang hình, 20.9 MB).
+  - Trọng số Offline (`models_cache/`): `AITeamVN/Vietnamese_Embedding` (`0.568B`) & `AITeamVN/Vietnamese_Reranker` (`0.568B`).
 
-## 2. Build Docker Image
+## 2. Triển khai 1 chạm trên Server GPU BTC (L40 48GB / A30 24GB)
 ```bash
-docker build -t ai4i-rag-harness:2026 .
+docker compose pull
+docker compose up -d
+curl http://127.0.0.1:9014/health
+# {"status":"ok","offline":true,...}
 ```
+- Truy cập Web UI thi đấu (1 tab trình duyệt duy nhất): **`http://<IP_SERVER>:9014/`**
+- Mạng nội bộ `offline_net` đặt `internal: true`, khóa cứng `HF_HUB_OFFLINE=1` và `TRANSFORMERS_OFFLINE=1`.
 
 ## 3. Kiểm chứng 100% Offline không mạng (`--network none`)
 ```bash
-# Kiểm tra Calculator Sandbox (8/8 unit tests) + Retrieval Hybrid Offline (Hit@5 = 100%)
-docker run --rm --network none ai4i-rag-harness:2026 python eval/test_calculator.py
-docker run --rm --network none ai4i-rag-harness:2026 python eval/eval_retrieval.py --no_reranker
+docker run --rm --network none hoang30/ictu-qtech-rag:2026 python eval/test_calculator.py
+docker run --rm --network none hoang30/ictu-qtech-rag:2026 python eval/eval_retrieval.py --no_reranker --device cpu
+docker run --rm --network none hoang30/ictu-qtech-rag:2026 python eval/test_webui_e2e.py
 ```
-
-## 4. Triển khai thi đấu trên máy GPU của BTC (`docker-compose.yml` — mạng `internal: true`, 0% Internet)
-1. Đặt trọng số gốc `Qwen/Qwen2.5-7B-Instruct` tại `./models_cache/Qwen2.5-7B-Instruct` (tải trước ở giai đoạn chuẩn bị).
-2. Khởi chạy toàn bộ hệ thống (`vLLM` + `RAFT LoRA v2` + `RAG Harness API`):
-   ```bash
-   docker compose up -d
-   ```
-3. Kiểm tra sức khỏe dịch vụ:
-   ```bash
-   curl http://127.0.0.1:8080/health
-   # {"status":"ok","offline":true}
-   ```
-4. Chạy suy luận hàng loạt trên tập câu hỏi của BTC (JSON/JSONL):
-   ```bash
-   docker exec -i ai4i-rag-harness python scripts/predict.py \
-       --input /app/eval/golden_set.json \
-       --output /tmp/predictions.json \
-       --api_url http://127.0.0.1:8080/solve
-   ```
-
-## 5. Xuất file `.tar` để nộp BTC (nếu BTC yêu cầu nộp Docker image offline)
-```bash
-docker save -o ai4i-rag-harness-2026.tar ai4i-rag-harness:2026
-# Trên máy thi BTC:
-docker load -i ai4i-rag-harness-2026.tar
-```
+Kết quả kiểm chứng thực tế trên image `hoang30/ictu-qtech-rag:2026`:
+- Calculator Sandbox: **`8/8 PASS`**
+- Hybrid Retrieval: **`Hit@1 = 86.7% | Hit@5 = 100.0% | MRR@10 = 0.9250`**
+- OpenCV SIFT Visual Matching: **`20/20 (100.0%)`** (~0.47s CPU)
+- Screen-Capture OCR (Google Meet): **`110/110 (100.0%)`** tách đáp án & router, **`18/18 (100.0%)`** chữ số câu Toán (~0.25s CPU)
+- Web UI E2E: **`7/7 PASS`**

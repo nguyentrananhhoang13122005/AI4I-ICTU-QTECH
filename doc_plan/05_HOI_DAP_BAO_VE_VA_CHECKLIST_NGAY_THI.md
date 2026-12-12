@@ -1,53 +1,60 @@
-# 05 — BỘ CÂU HỎI HỎI–ĐÁP BẢO VỆ TRƯỚC BGK & CHECKLIST NGÀY THI
+# 05 — HỎI–ĐÁP BẢO VỆ TRƯỚC BGK & CHECKLIST NỘP BÀI 14/12 – THI ĐẤU 18/12
 
-> Tài liệu này chuẩn bị sẵn **10 câu hỏi Ban Giám khảo hay hỏi xoáy nhất** (cả đội học thuộc ý chính để ai cũng trả lời trôi chảy) và **Checklist công việc từ nay đến ngày thi 18/12/2026**.
-
----
-
-## 1. 10 câu hỏi "xoáy" của Ban Giám khảo & Cách trả lời ghi điểm tuyệt đối
-
-### Câu 1: *"Hệ thống của các em có thực sự 100% Offline không? Làm sao chứng minh?"*
-- **Trả lời:** Có ạ. Toàn bộ chỉ mục (`bm25.pkl`, `faiss.index`), trọng số `Vietnamese_Embedding`, `Vietnamese_Reranker`, `Qwen2.5-7B-Instruct` và adapter `qwen25_7b_raft_lora_v2` đều đóng gói cục bộ. Trong Docker, bọn em khóa cứng `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, cấu hình mạng Docker `internal: true` chặn 100% Internet đi ra ngoài, và đã chạy kiểm chứng trực tiếp bằng lệnh `docker run --network none` (pass 8/8 Calculator, 30/30 Retrieval Hit@5 = 100%, FastAPI khởi động bình thường).
-
-### Câu 2: *"Mô hình LLM các em dùng có đúng chuẩn ≤ 7B không?"*
-- **Trả lời:** Đúng quy định Slide 6 của BTC ạ. Bọn em dùng `Qwen/Qwen2.5-7B-Instruct` (mô hình open-weight phân khúc 7B, giấy phép Apache-2.0, `6.53B` tham số non-embedding) kết hợp adapter QLoRA (`r=16`, chỉ `0.52%` tham số). Ngoài ra đội cũng đã thực nghiệm so sánh với `Qwen/Qwen3-4B` (4.0B) và sẵn sàng cấu hình dự phòng nếu cần.
-
-### Câu 3: *"Đã dùng RAG tìm đúng 100% trang sách rồi thì tại sao các em còn fine-tune QLoRA? Có sợ bị học tủ (overfit) không?"*
-- **Trả lời:** Bọn em áp dụng phương pháp **RAFT (Retrieval-Augmented Fine-Tuning)** của UC Berkeley. RAG giúp "mở đúng trang sách" (`Hit@5 = 100%`), nhưng model 7B gốc vẫn mắc 3 lỗi cố hữu: bị ký ức cũ đè lên sách (VD: logic âm RS-232), lười gọi `<python>`, và bỏ sót ý ở câu chọn nhiều đáp án. RAFT dạy model **kỹ năng đọc hiểu `<context>` và gọi công cụ tính toán**, không phải học thuộc sách. Để chống overfit, bọn em tách rò rỉ **0% trùng lặp** với tập test 30 câu, chỉ train **2 epoch**, bật **Assistant-Only Loss Masking** (`labels=-100` cho `<context>`), xáo trộn 50% vị trí tài liệu và dùng `lora_dropout=0.1`. Kết quả trên 30 câu test độc lập tăng từ **83.3% → 96.7%** ngay ở lượt chạy đơn (`votes=1`).
-
-### Câu 4: *"Tại sao các em xây thêm Compiled KB? Có phải là thêm kiến thức ngoài sách không?"*
-- **Trả lời:** Hoàn toàn không thêm kiến thức ngoài sách ạ — 100% nội dung trong Compiled KB v2 được biên dịch và tổng hợp trực tiếp từ các bảng/mục rải rác trong 271 trang giáo trình (8 chuẩn bus Chương 4, 12 nhóm công thức, 6 mã hóa bit Mục 2.7, 5 truy nhập bus Mục 2.5, 4 thiết bị mạng Mục 3.4). Việc biên soạn bảng tổng hợp giúp giải quyết các câu hỏi so sánh liên trang mà chia chunk đơn lẻ khó gom đủ trong 1 lần truy xuất, giúp **Hit@5 tăng từ 96.7% lên 100.0%**.
-
-### Câu 5: *"Làm sao các em xử lý câu hỏi tính toán để model 7B không tính nhẩm sai?"*
-- **Trả lời:** Bọn em tích hợp **Python Calculator Sandbox cô lập bằng AST** chạy 100% offline (`src/harness/calculator.py`), chặn hoàn toàn `import`/OS/IO/mạng, cung cấp sẵn 13 hàm công thức chuẩn của giáo trình (từ $T_s$, CSMA/CD, CSMA/CA, Nyquist, Shannon, hiệu suất, đến chia đa thức nhị phân CRC và chu kỳ AS-i). Model chỉ việc trích xuất tham số từ sách viết vào thẻ `<python>`, còn phép tính do CPU Python tính chính xác tuyệt đối.
-
-### Câu 6: *"Hệ thống của các em xử lý lỗi OCR từ bản PDF scan 271 trang như thế nào?"*
-- **Trả lời:** Sau khi OCR bằng `marker-pdf`, bọn em chạy script **Quality Gate** tự động kiểm tra đủ 271/271 trang, 23/23 bảng và 37/37 thuật ngữ khóa; phát hiện các lỗi đặc trưng của bản scan kỹ thuật như `Ω` bị đọc nhầm thành `2`/`12`, `10^-6` thành `10 6`, thiếu biến trong công thức $T_s$; từ đó chuẩn hóa Unicode NFC và vá ground-truth 8 trang công thức/bảng trọng yếu.
-
-### Câu 7: *"Tại sao dùng tìm kiếm lai BM25 + FAISS mà không chỉ dùng Vector Search?"*
-- **Trả lời:** Trong mạng truyền thông công nghiệp có rất nhiều mã chuẩn gần giống nhau (`10BASE-T` vs `10BASE2` vs `10BASE5`, `RS-422` vs `RS-485`, `PROFIBUS-DP` vs `PROFIBUS-PA`). Vector embedding mạnh về ngữ nghĩa tiếng Việt nhưng dễ nhầm mã kỹ thuật; ngược lại BM25 (kết hợp `pyvi` tách từ tiếng Việt + regex giữ nguyên mã kỹ thuật) bắt khớp từ khóa chính xác 100%. Trộn 2 nguồn bằng RRF ($k=60$) kèm truy vấn mở rộng phương án (*Option-Aware*) và Cross-Encoder Reranker giúp đạt **Hit@5 = 100%**.
-
-### Câu 8: *"Trong quá trình làm có hướng nào các em thử nhưng thất bại không?"*
-- **Trả lời:** Có 3 thực nghiệm thất bại rất giá trị ạ: (1) `per_option_boost` tìm riêng từng phương án rồi nhét chung vào Top-k làm các đáp án nhiễu đẩy mất trang công thức, khiến điểm tụt `90% → 76.7%`; (2) Zero-shot Option-Wise tách lẻ 4 ý ở câu `multi` khiến model 7B zero-shot quá khắt khe làm tụt điểm Multi xuống `16.7%`; (3) Thử `Qwen3-4B` Thinking Mode nhưng chuỗi `<think>` quá dài (TB `123.8s`) vi phạm trần `90s`. Nhờ đo Ablation bài bản, bọn em loại bỏ 3 hướng đó và chốt kiến trúc đạt **96.7%** với tốc độ TB **28.7s** (và ~6–10s trên vLLM).
-
-### Câu 9: *"Nếu câu hỏi vượt quá 90 giây hoặc LLM sinh sai định dạng JSON thì hệ thống có bị crash không?"*
-- **Trả lời:** Không ạ. Harness có **Time Budget (`70s`)** chủ động ngắt trước mốc 90s, và **Output Guardrail 3 tầng** (JSON parser → Auto-retry sửa format → Regex fallback → đáp án an toàn) đảm bảo 100% câu hỏi luôn trả ra định dạng hợp lệ, không bao giờ rỗng hay treo trận đấu.
-
-### Câu 10: *"Tại sao dùng `votes=1` thay vì bỏ phiếu đa số `votes=3` ở bản cuối?"*
-- **Trả lời:** Trước khi train RAFT QLoRA, `votes=3` giúp tăng điểm từ `83.3% → 90.0%` nhưng mất gấp đôi thời gian. Sau khi train RAFT QLoRA v2, độ ổn định của mô hình cao đến mức `votes=1` và `votes=3` cho **kết quả giống hệt nhau 30/30 câu (cùng đạt 96.7%)** → dùng `votes=1` vừa giữ nguyên đỉnh **96.7%** vừa nhanh gấp đôi để ăn trọn 15% điểm Latency!
+> Bộ **12 câu hỏi "xoáy" sát thể lệ nhất** của Ban Giám khảo (đã cập nhật đầy đủ quy định tổng pipeline ≤ 7.0B & OCR Google Meet) và **Checklist hoàn thiện cuối cùng** cho đội `ICTU.QTech`.
 
 ---
 
-## 2. Checklist công việc cho cả đội từ nay đến ngày thi
+## 1. 12 câu hỏi "xoáy" của Ban Giám khảo & Cách trả lời ghi điểm tuyệt đối
 
-### Giai đoạn 1: Từ nay đến **16/12/2026** (Nộp Báo cáo + Mã nguồn / Checkpoint)
-- [ ] **Cả đội đọc lướt bộ `doc_plan/00` → `05`** để nắm chung kiến trúc và chia phần thuyết trình / hỏi đáp.
-- [ ] **Biên tập & Xuất Báo cáo Kỹ thuật sang PDF/Word** từ file gốc [TECHNICAL_REPORT.md](file:///c:/Users/ADMIN/Desktop/hackathon/TECHNICAL_REPORT.md) (điền tên đội, danh sách 3–5 thành viên, giảng viên cố vấn, render sơ đồ Mermaid thành ảnh sắc nét chèn vào báo cáo).
-- [ ] **Tự soạn thêm 15–20 câu Blind Test (đề mù mới toanh)** từ cả 5 chương sách (do thành viên khác trong đội soạn, không cho xem trước) để chạy kiểm chứng độc lập xác nhận độ tổng quát ≥ 90%.
-- [ ] **Kiểm tra yêu cầu định dạng nộp bài của BTC** (file sample + schema JSON/CSV input/output mà thầy Đỗ Mạnh Quang sẽ gửi gần ngày thi) → cập nhật `scripts/predict.py` khớp 100% định dạng BTC nếu cần.
-- [ ] **Nộp đúng hạn 16/12/2026:** Báo cáo Kỹ thuật + mã nguồn + hướng dẫn triển khai (`DEPLOY_OFFLINE.md`) + adapter `qwen25_7b_raft_lora_v2` / Docker image.
+### Câu 1: *"Tổng số tham số toàn bộ pipeline suy luận của đội có thực sự ≤ 7.0B không?"*
+- **Trả lời:** Dạ **chắc chắn ≤ 7.0B** ạ! Bọn em đã tính gộp **tất cả** mô hình tham gia lúc inference: `Qwen3-4B-Instruct-2507` (`4.022B`) + `Vietnamese_Embedding` (`0.568B`) + `Vietnamese_Reranker` (`0.568B`) + `Tesseract OCR` (`0.002B`) + `OpenCV SIFT` (`0B`) + `AST Python Calculator` (`0B`) = **Tổng đúng `5.16B ≤ 7.0B`** (dư an toàn `1.84B`). Ban đầu đội có thử `Qwen2.5-7B`, nhưng phát hiện cộng thêm Embedding/Reranker sẽ lên `8.75B` nên đã chủ động chuyển sang `Qwen3-4B` để tuân thủ tuyệt đối thể lệ BTC mà kết quả thậm chí còn cao hơn!
 
-### Giai đoạn 2: Ngày thi chính thức **18/12/2026**
-- [ ] Mang sẵn USB / ổ cứng dự phòng chứa: Docker image `.tar`, thư mục trọng số `Qwen2.5-7B-Instruct` gốc + `qwen25_7b_raft_lora_v2`, và mã nguồn sạch.
-- [ ] Bước 1 khi nhận máy GPU BTC: `docker load` → `docker compose up -d` → kiểm tra `curl http://127.0.0.1:8080/health` trả `{"status":"ok","offline":true}`.
-- [ ] Chạy test thử 3 câu mẫu (1 single, 1 math, 1 multi) kiểm tra tốc độ thực tế trên GPU BTC (~6–10s/câu) và độ chính xác JSON trước khi bước vào vòng bảng Swiss Stage!
+### Câu 2: *"Hệ thống có thực sự 100% Offline không? Làm sao chứng minh?"*
+- **Trả lời:** Có ạ. Toàn bộ chỉ mục 1.185 chunks, chỉ mục SIFT 115 trang hình, trọng số Embedding, Reranker, `Qwen3-4B-Instruct-2507`, adapter RAFT QLoRA (118 MB) và Tesseract `vie+eng` đều đóng gói bên trong 2 Docker image công khai (`hoang30/ictu-qtech-{vllm,rag}:2026`). Mạng Docker `offline_net` đặt `internal: true`, khóa cứng `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1` và đã kiểm thử pass 100% khi chạy `docker run --network none`.
+
+### Câu 3: *"Dùng VLM (`Qwen2.5-VL-7B`) số hóa 125 hình vẽ có bị tính vào giới hạn 7B không?"*
+- **Trả lời:** Dạ không ạ — theo đúng xác nhận của thầy Nguyễn Lương Hải và thầy Đỗ Mạnh Quang trong buổi phổ biến thể lệ, **tiền xử lý dữ liệu trước khi thi** (OCR PDF, VLM số hóa hình vẽ, xây chỉ mục) không tính vào giới hạn 7B lúc suy luận. Trong container runtime nộp BTC hoàn toàn **không chứa** VLM; việc nhận diện ảnh cắt hình vẽ lúc thi dùng thuật toán cổ điển **OpenCV SIFT (`0B` tham số neural, 0 VRAM)**!
+
+### Câu 4: *"Đã dùng RAG (Hit@5 = 100%) rồi sao còn train RAFT QLoRA? Có bị overfit hay rò rỉ đề không?"*
+- **Trả lời:** RAG giúp mở đúng trang sách, nhưng mô hình 4B–7B gốc vẫn hay bị ký ức cũ đè lên sách (VD: logic âm RS-232), lười viết `<python>` cho câu Toán và bỏ sót ý ở câu `multi`. **RAFT QLoRA** (Slide 6 BTC cho phép) dạy mô hình **kỹ năng thi mở**: tin `<context>`, luôn gọi `<python>`, duyệt đủ A/B/C/D. Để chống overfit, bọn em đã chạy script kiểm toán rò rỉ (`audit_qwen3_4b_forensic.py`) xác nhận **0/160 câu rò rỉ**, bật **Assistant-Only Loss Masking (`labels=-100`)**, xáo trộn 50% thứ tự `<doc>`, chỉ train 2 epoch (`r=16`, 118 MB) — kết quả đạt **`10/10 (100%)`** trên 10 câu Sample BTC (đã đảo A/B/C/D), **`30/30 (100%)`** Golden Set và **`114/120 (95.0%)`** Blind Test độc lập (**tổng `154/160 = 96.25%`**)!
+
+### Câu 5: *"Các em thêm OCR đọc ảnh chụp Google Meet như thế nào? Có làm chậm hay vỡ định dạng đáp án không?"*
+- **Trả lời:** Bọn em dùng **Tesseract LSTM (`vie+eng`)** siêu nhẹ (`0.002B`, 0 VRAM, chạy CPU mất **~0.25 giây/ảnh**), tích hợp sẵn bộ tiền xử lý (tự đảo Dark Mode, phóng to nội suy bicubic, tự tách slide 2 cột ngang `A. ... B. ...`, chuẩn hóa ký hiệu kỹ thuật `µs`/`ε` và biến thể `C.`/`C)`). Bọn em đã stress-test trên **110 ảnh giả lập Google Meet** (6 kiểu slide xấu gồm 720p mờ, Dark Mode, 2 cột, nghiêng 1.1°): đạt **`110/110 (100.0%)`** tách đúng đủ đáp án & khớp router, **`18/18 (100.0%)`** đọc chính xác chữ số câu Toán. Ngoài ra Web UI điền vào ô Quick-Paste để người thi liếc kiểm tra 1–2s rồi mới bấm `Ctrl+Enter`, tuyệt đối không gửi mù!
+
+### Câu 6: *"Tại sao xây thêm Compiled KB v2? Có phải thêm kiến thức ngoài sách không?"*
+- **Trả lời:** 100% nội dung Compiled KB v2 được tổng hợp trực tiếp từ 271 trang giáo trình (8 chuẩn bus Ch.4, 12 nhóm công thức, 6 mã hóa bit, 5 truy nhập bus, 4 thiết bị mạng Ch.3). Nhờ gom thông tin rải rác nhiều trang vào bảng so sánh chuẩn, **Hit@5 tăng từ 96.7% lên 100.0%**.
+
+### Câu 7: *"Làm sao đảm bảo mô hình 4B không tính nhẩm sai ở câu hỏi Toán?"*
+- **Trả lời:** Bọn em dùng **AST Python Calculator Sandbox (`0B`)** chạy 100% offline, chặn tuyệt đối `import`/`while`/IO/mạng, tích hợp sẵn **13 hàm công thức chuẩn giáo trình** + bộ đối chiếu kết quả số an toàn `_match_numeric_option()`. Nhờ đó độ chính xác Toán đạt **`37/39 (94.9%)`** (100% trên BTC Sample & Golden Set, 93.3% trên 30 câu Math Blind Test).
+
+### Câu 8: *"Tại sao dùng tìm kiếm lai BM25 + FAISS thay vì chỉ Vector Search?"*
+- **Trả lời:** Giáo trình có nhiều mã chuẩn gần giống nhau (`10BASE-T`/`10BASE2`/`10BASE5`, `RS-422`/`RS-485`, `PROFIBUS-DP`/`PA`). BM25 (dùng `pyvi` + regex bảo toàn mã kỹ thuật) bắt khớp chính xác mã/số, còn `Vietnamese_Embedding` bắt ngữ nghĩa tiếng Việt. Hợp nhất RRF ($k=60$) + `Vietnamese_Reranker` + 125 Hình vẽ VLM nâng **Hit@1 lên 86.7% (+10%)** và **Hit@5 = 100.0%**.
+
+### Câu 9: *"Đội có thử nghiệm hướng nào thất bại không?"*
+- **Trả lời:** Có 4 thử nghiệm thất bại được ghi nhận minh bạch bằng số liệu Ablation: (1) `per_option_boost` tụt 76.7%, (2) Zero-shot Option-Wise tụt 76.7%, (3) `Qwen3-4B` bản **Thinking Mode** vượt trần 90s (TB 123.8s), và (4) `repetition_penalty=1.08` làm tụt Math từ 26/30 xuống 22/30 → rollback ngay lập tức.
+
+### Câu 10: *"Tại sao dùng `Qwen3-4B-Instruct-2507` (Non-Thinking) mà không bật Thinking Mode?"*
+- **Trả lời:** Thực nghiệm Vòng 5 cho thấy Thinking Mode sinh chuỗi `<think>` dài gây timeout vượt 90s và thua ngay cuộc đua giơ tay. Bản `Instruct-2507` Non-Thinking kết hợp RAFT QLoRA vừa suy luận ngắn gọn đúng trọng tâm trong `<thinking>`, vừa đạt **`96.25%` trên 160 câu** và chỉ mất **~1.5–2.5 giây/câu** trên L40/A30!
+
+### Câu 11: *"Nếu câu hỏi vượt 90s hoặc LLM xuất sai JSON thì sao?"*
+- **Trả lời:** Harness có `time_budget_s = 70.0` (chắc chắn trả trước 90s) và Output Guardrail 4 tầng (`JSON` → `_match_numeric_option` → `auto-retry` → `regex fallback`), đảm bảo không bao giờ trả rỗng hay crash.
+
+### Câu 12: *"Tại sao Web UI có thêm khung `📖 Xem trích đoạn giáo trình gốc`?"*
+- **Trả lời:** Giúp đội thi đối chiếu tức thì căn cứ từ giáo trình (kèm số trang sách) ngay trên 1 màn hình duy nhất khi cần kiểm chứng nhanh trước lúc giơ tay, đồng thời minh bạch trước BGK rằng đáp án xuất phát 100% từ RAG giáo trình!
+
+---
+
+## 2. Checklist hoàn thiện tới hạn nộp Form **14/12** & ngày thi **18/12**
+
+### Trước hạn nộp Form BTC (**14/12/2026**):
+- [x] Hoàn tất tối ưu & kiểm chứng LIVE 160 câu (**`154/160 = 96.25%`**, 0% rò rỉ, **`5.16B ≤ 7.0B`**).
+- [x] Hoàn tất & stress-test Screen-Capture OCR (**`110/110 = 100%`**) và Visual SIFT (**`20/20 = 100%`**).
+- [x] Push 2 Docker image công khai lên Docker Hub: `hoang30/ictu-qtech-vllm:2026` & `hoang30/ictu-qtech-rag:2026` (Port **`9014`**).
+- [x] Push toàn bộ mã nguồn sạch & bộ tài liệu lên GitHub: `https://github.com/nguyentrananhhoang13122005/AI4I-ICTU-QTECH`.
+- [ ] **Đổ dàn ý [SLIDE_OUTLINE_ICTU_QTECH.md](file:///c:/Users/ADMIN/Desktop/hackathon/doc_plan/SLIDE_OUTLINE_ICTU_QTECH.md) (12 slide) vào Canva/PowerPoint → xuất `slide.pdf`** (nhớ điền tên đủ các thành viên & ảnh chụp màn hình Web UI).
+- [ ] **Xuất [TECHNICAL_REPORT.md](file:///c:/Users/ADMIN/Desktop/hackathon/TECHNICAL_REPORT.md) sang Word/PDF** (render các sơ đồ Mermaid sang PNG sắc nét) để đính kèm mục tài liệu kèm theo.
+- [ ] **Điền Form BTC trước hạn 14/12:** Link `docker-compose.yml` (raw GitHub hoặc Drive public), Link `slide.pdf`, Link GitHub `AI4I-ICTU-QTECH`, Link Báo cáo kỹ thuật.
+
+### Ngày thi đối kháng chính thức (**18/12/2026**):
+- [ ] Cả đội thống nhất phân công **2 vai trò thực chiến**: 1 bạn thao tác nhanh `Win+Shift+S` → `Ctrl+V` → kiểm tra 1–2s → `Ctrl+Enter` trên Web UI Port `9014`; 1 bạn theo dõi Google Meet để **bấm nút Giơ tay** ngay khi đáp án hiện ra!
+- [ ] Khởi động kiểm tra `GET /health` trả `{"status":"ok","offline":true}` và test nhanh 2 câu (1 chữ, 1 toán) trước giờ G.

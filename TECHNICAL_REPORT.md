@@ -49,15 +49,16 @@ flowchart TD
     end
 
     subgraph S2["Giai đoạn 2: Suy luận 100% Offline (RAG Harness + RAFT QLoRA)"]
-        Q["Câu hỏi trắc nghiệm + Phương án A/B/C/D"] --> RT["Deterministic Router (Single / Math / Multi / True-False)"]
+        Q["Đề thi Google Meet (Ctrl+V Ảnh OCR / Khớp Hình / Quick-Paste)"] --> INP["Screen-Capture OCR (Tesseract 0.002B, 0.25s) / SIFT (0B, 0.47s)"]
+        INP --> RT["Deterministic Router (Single / Math / Multi / True-False)"]
         RT --> RET["Option-Aware Hybrid Search + RRF (k=60) + Cross-Encoder Reranker"]
         IDX --> RET
-        RET --> REO["Parent Expansion + Lost-in-the-Middle Reordering"]
-        REO --> LLM["Qwen2.5-7B-Instruct + RAFT QLoRA v2 (vLLM Offline)"]
+        RET --> REO["Parent Expansion (bảo vệ chunk figure) + Lost-in-the-Middle Reordering"]
+        REO --> LLM["Qwen3-4B-Instruct-2507 (4.022B) + RAFT QLoRA (vLLM bfloat16 Offline)"]
         LLM -->|Nếu là câu Math có thẻ python| CALC["AST-Restricted Python Calculator Sandbox (13 hàm chuẩn)"]
         CALC -->|Kết quả chính xác| LLM
-        LLM --> VAL["Output Guardrail (JSON Validator + Auto-Retry + Fallback)"]
-        VAL --> ANS["Đáp án cuối cùng + JSONL Trace"]
+        LLM --> VAL["Output Guardrail (JSON + _match_numeric_option + Auto-Retry + Fallback)"]
+        VAL --> ANS["Web UI Port 9014: Đáp án chốt + Trích đoạn sách + JSONL Trace"]
     end
 ```
 
@@ -84,21 +85,20 @@ flowchart TD
 - **Hợp nhất RRF ($k=60$):** Kết hợp truy vấn câu hỏi gốc (trọng số `1.2`) và truy vấn mở rộng kèm các phương án A/B/C/D (trọng số `0.8`) trên cả BM25 và FAISS (`AITeamVN/Vietnamese_Embedding`), sau đó tái xếp hạng bằng Cross-Encoder (`AITeamVN/Vietnamese_Reranker`).
 - **Chống suy giảm ngữ cảnh giữa chuỗi (*Lost-in-the-Middle*):** Mở rộng toàn trang cha cho Top-1/Top-2 và sắp xếp tài liệu quan trọng nhất ở đầu và cuối ngữ cảnh `<context>`.
 
-### 5.2. Máy tính Python Sandbox Cô lập (100% Offline)
-- Triển khai tại `src/harness/calculator.py`: kiểm duyệt cây cú pháp AST, cấm tuyệt đối `Import`, `ImportFrom`, thuộc tính `__dunder__`, truy cập hệ thống tệp hoặc mạng; hỗ trợ bắt đầu ra `print()` an toàn.
-- Cung cấp sẵn 13 hàm chuẩn xác theo giáo trình: `calc_ts`, `calc_csmacd_min_bits`, `calc_csmaca_max_len`, `calc_mtbf`, `calc_efficiency`, `calc_crc`, `calc_parity`, `calc_bit_stuffing`, `calc_nyquist`, `calc_shannon`, `calc_asi_cycle_ms`, `calc_beb_prob`, `calc_ethernet_opt_eff`.
-- Kiểm thử đơn vị `eval/test_calculator.py` đạt **8/8 PASS** (kể cả kiểm thử bảo mật chặn `import os`).
+### 5.2. Máy tính Python Sandbox Cô lập & Screen-Capture OCR 100% Offline
+- **AST-Restricted Python Calculator (`src/harness/calculator.py`, `0B`):** Kiểm duyệt cây cú pháp AST, cấm tuyệt đối `Import`, `ImportFrom`, `While` (chống vòng lặp vô hạn), thuộc tính `__dunder__`, giới hạn `range` ≤ `100.000`, truy cập hệ thống tệp hoặc mạng; hỗ trợ bắt đầu ra `print()` an toàn. Cung cấp sẵn 13 hàm chuẩn theo giáo trình (`calc_ts`, `calc_csmacd_min_bits`, `calc_csmaca_max_len`, `calc_mtbf`, `calc_efficiency`, `calc_crc`, `calc_parity`, `calc_bit_stuffing`, `calc_nyquist`, `calc_shannon`, `calc_asi_cycle_ms`, `calc_beb_prob`, `calc_ethernet_opt_eff`) kết hợp bộ đối chiếu số an toàn `_match_numeric_option()`. Kiểm thử đơn vị `eval/test_calculator.py` đạt **8/8 PASS**.
+- **Screen-Capture OCR cho Google Meet (`src/retrieval/screen_ocr.py`, `Tesseract LSTM vie+eng`, `0.002B`, 0 VRAM):** Tự động đảo màu Dark Mode, phóng to nội suy bicubic, làm sạch ký hiệu kỹ thuật (`µs`, `ε`, `l=`, `xấp xỉ`), chuẩn hóa đầu mục `C.`/`C)` (`©)`, `€)`, `Œ€.`, `Cc.`) và tách slide **2 cột ngang** (`A. ... B. ...`) thành từng dòng sạch trong **~0.25 giây CPU**. Kiểm thử stress-test trên **110 ảnh giả lập Google Meet** (50 câu đợt 1 + 60 câu mới qua 6 kiểu slide khó) đạt **`110/110 (100.0%)`** tách đáp án & khớp router, **`18/18 (100.0%)`** bảo toàn chính xác tuyệt đối mọi chữ số câu Toán!
 
-### 5.3. Huấn luyện RAFT QLoRA (Retrieval-Augmented Fine-Tuning)
-- **Lý do khoa học:** Dù Retrieval đạt 100% Recall@10, mô hình 7B zero-shot vẫn gặp 3 hạn chế cố hữu: (i) *Context-Memory Conflict* (ký ức tiền huấn luyện đè lên sách, VD: nhầm logic âm RS-232 `+3V..+15V = logic 0`), (ii) bỏ qua bước gọi `<python>` hoặc xuất giá trị số thay vì chữ cái đáp án, (iii) hay bỏ sót phương án đúng trong câu chọn nhiều đáp án.
-- **Tập huấn luyện RAFT sạch (`src/train/generate_raft_data.py`):** Sinh **206 mẫu RAFT kiểm chứng 100%** (từ 145 câu hỏi gốc phủ cả 5 chương, **0% trùng lặp với 30 câu Golden Set**), ghép ngữ cảnh `<doc>` thật từ `HybridRetriever`, cân bằng 50/50 nhãn Đúng/Sai và xáo trộn ngẫu nhiên vị trí thẻ `<doc>` ở 50% mẫu để triệt tiêu *position bias*.
-- **Cấu hình QLoRA (`src/train/train_qlora.py`):** `Qwen/Qwen2.5-7B-Instruct` 4-bit NF4, `r=16`, `lora_alpha=32`, `lora_dropout=0.1`, fine-tune đủ 7 lớp linear (`q/k/v/o/gate/up/down_proj`, `0.5273%` tham số huấn luyện), **Assistant-Only Loss Masking** (`labels = -100` trên toàn bộ system/user/`<context>`), `epochs=2`, `lr=1.5e-4`, cosine schedule, effective batch size = `16`.
+### 5.3. Huấn luyện RAFT QLoRA trên `Qwen3-4B-Instruct-2507` (Tổng pipeline `5.16B ≤ 7.0B`)
+- **Lý do khoa học & Tuân thủ tổng 7B:** Dù Retrieval đạt 100% Recall@10, mô hình nhỏ zero-shot vẫn gặp 3 hạn chế cố hữu: (i) *Context-Memory Conflict* (ký ức tiền huấn luyện đè lên sách, VD: nhầm logic âm RS-232 `+3V..+15V = logic 0`), (ii) bỏ qua bước gọi `<python>` hoặc xuất giá trị số thay vì chữ cái đáp án, (iii) hay bỏ sót phương án đúng trong câu chọn nhiều đáp án. Đặc biệt, theo quy định tổng tham số toàn pipeline inference ≤ 7.0B của BTC, đội chuyển từ `Qwen2.5-7B` (`8.75B` tổng) sang **`Qwen/Qwen3-4B-Instruct-2507`** (`4.022B`, Non-Thinking, Apache-2.0) để đạt **tổng đúng `5.16B ≤ 7.0B`** (dư `1.84B`) và tăng tốc gấp đôi.
+- **Tập huấn luyện RAFT sạch (`src/train/generate_raft_data.py`):** Sinh **210 mẫu RAFT kiểm chứng 100%** phủ đều cả 5 chương & 4 dạng đề, đã kiểm toán rò rỉ tự động bằng `eval/audit_qwen3_4b_forensic.py` xác nhận **`0/160`** câu trùng lặp với 3 tập đánh giá (10 BTC Sample + 30 Golden + 120 Blind), ghép ngữ cảnh `<doc>` thật từ `HybridRetriever`, cân bằng 50/50 nhãn Đúng/Sai và xáo trộn 50% vị trí thẻ `<doc>` chống *position bias*.
+- **Cấu hình QLoRA (`src/train/train_qlora.py`):** `Qwen/Qwen3-4B-Instruct-2507` 4-bit NF4, `r=16`, `lora_alpha=32`, `lora_dropout=0.1`, fine-tune đủ 7 lớp linear (`q/k/v/o/gate/up/down_proj`), **Assistant-Only Loss Masking** (`labels = -100` trên toàn bộ system/user/`<context>`), `epochs=2`, `lr=1.5e-4`, cosine schedule, adapter lưu ra gọn nhẹ chỉ **118 MB** (`models_cache/qwen3_4b_2507_raft_lora/`).
 
 ---
 
-## 6. Thực nghiệm & Phân tích Ablation (6 vòng kiểm chứng)
+## 6. Thực nghiệm & Phân tích Ablation (9 vòng kiểm chứng trên 160 câu LIVE)
 
-Tập đánh giá độc lập `eval/golden_set.json` gồm **30 câu trắc nghiệm chuyên sâu** bao phủ cả 4 dạng đề thi: 10 câu tra cứu bảng/phân biệt chuẩn, 8 câu tính toán công thức/CRC, 6 câu chọn nhiều đáp án, 6 câu Đúng/Sai & phủ định gài bẫy.
+Ba tập đánh giá độc lập (tổng **160 câu**, 0% rò rỉ): `eval/btc_sample_10_shuffled.json` (**10 câu Sample chính thức BTC** đã đảo ngẫu nhiên A/B/C/D), `eval/golden_set.json` (**30 câu chuyên sâu**), và `eval/blind_set_120.json` (**120 câu Blind Test độc lập**, 30 câu × 4 dạng).
 
 ### 6.1. Đánh giá Truy xuất (Retrieval — 100% Offline, chưa bật Reranker)
 
@@ -109,31 +109,35 @@ Tập đánh giá độc lập `eval/golden_set.json` gồm **30 câu trắc ngh
 | **v2 — + 125 Hình vẽ VLM (Golden Set 30)** | **1.185** | **26/30 (86.7%)** | **29/30 (96.7%)** | **100%** (30/30) | **100%** | **0.9250** |
 | **v2 — + 125 Hình vẽ VLM (Blind Test 120)** | **1.185** | 88/120 (73.3%) | 111/120 (92.5%) | **117/120 (97.5%)** | **120/120 (100%)** | 0.8353 |
 
-### 6.2. Đánh giá End-to-End 7 vòng Ablation & Kiểm chứng Tổng lực 150 câu (100% Offline)
+### 6.2. Đánh giá End-to-End 9 vòng Ablation & Kiểm chứng Tổng lực 160 câu LIVE (100% Offline)
 
-| Vòng | Cấu hình hệ thống | Tập test | Single | Math | Multi | True/False | **Tổng Accuracy** | **Latency TB / Max** |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | Base `Qwen2.5-7B` (`votes=1`) | Golden 30 | 91.7% | 87.5% | 50.0% | 100% | 25/30 (83.3%) | 20.96s / 42.61s |
-| 2 | Base `Qwen2.5-7B` (`votes=3`) | Golden 30 | 91.7% | 87.5% | 83.3% | 100% | 27/30 (90.0%) | 44.24s / 84.81s |
-| 3 | Base + `per_option_boost` (`votes=3`) | Golden 30 | 91.7% | 75.0% | 33.3% | 100% | 23/30 (76.7%) | 49.23s / 82.86s |
-| 4 | Base + Zero-shot Option-Wise (`votes=1`) | Golden 30 | 91.7% | 87.5% | 16.7% | 100% | 23/30 (76.7%) | 31.96s / 92.13s |
-| 5 | `Qwen3-4B` Thinking Mode (`votes=1`) | Golden 30 | 91.7% | 75.0% | 66.7% | 100% | 25/30 (83.3%) | 123.8s / 379.2s *(quá 90s)* |
-| 6 | `Qwen2.5-7B` + RAFT QLoRA v1 (`votes=1`) | Golden 30 | 91.7% | **100%** | 83.3% | 75.0% | 27/30 (90.0%) | 26.19s / 50.38s |
-| **7a** | **`1.185 chunks (125 Hình vẽ) + RAFT QLoRA v2` (`votes=1`)** | **Golden 30** | **12/12 (100%)** | 7/8 (87.5%) | **6/6 (100%)** | **4/4 (100%)** | **29/30 (96.7%)** | **26.03s / 59.67s** |
-| **7b** | **`1.185 chunks (125 Hình vẽ) + RAFT QLoRA v2` (`votes=1`)** | **Blind 120 (30×4)** | **30/30 (100%)** | **28/30 (93.3%)** | **27/30 (90.0%)** | **29/30 (96.7%)** | **114/120 (95.0%)** | **25.58s / 62.55s** |
-| **TỔNG** | **Hệ thống chốt đi thi `ICTU.QTech`** | **150 câu** | **42/42 (100%)** | **35/38 (92.1%)** | **33/36 (91.7%)** | **33/34 (97.1%)** | **143/150 (95.3%)** | **~25.7s (< 90s)** |
+| Vòng | Cấu hình hệ thống | Tập test | Single | Math | Multi | True/False | **Tổng Accuracy** | **Ghi chú / Quyết định** |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 1 | Base `Qwen2.5-7B` (`votes=1`) | Golden 30 | 91.7% | 87.5% | 50.0% | 100% | 25/30 (83.3%) | Mốc nền ban đầu |
+| 2 | Base `Qwen2.5-7B` (`votes=3`) | Golden 30 | 91.7% | 87.5% | 83.3% | 100% | 27/30 (90.0%) | Chậm gấp đôi |
+| 3 | Base + `per_option_boost` (`votes=3`) | Golden 30 | 91.7% | 75.0% | 33.3% | 100% | 23/30 (76.7%) | **LOẠI BỎ** (nhiễu ngữ cảnh) |
+| 4 | Base + Zero-shot Option-Wise (`votes=1`) | Golden 30 | 91.7% | 87.5% | 16.7% | 100% | 23/30 (76.7%) | **LOẠI BỎ** (quá khắt khe) |
+| 5 | `Qwen3-4B` **Thinking Mode** (`votes=1`) | Golden 30 | 91.7% | 75.0% | 66.7% | 100% | 25/30 (83.3%) | **LOẠI BỎ** (TB 123.8s > 90s) |
+| 6 | `Qwen2.5-7B` + RAFT v2 (`8.75B` tổng) | Golden 30 / Blind 120 | 100% | 92.1% | 91.7% | 97.1% | 143/150 (95.3%) | **CHUYỂN 4B** (vượt trần 7B tổng) |
+| 7 | `Qwen3-4B-Instruct-2507` + RAFT QLoRA | Golden 30 / Blind 120 | 100% | 89.5% | 89.5% | 100% | 142/150 (94.7%) | Đạt `5.16B ≤ 7.0B`, Golden **30/30** |
+| 8 | Thử `repetition_penalty=1.08` + Diversity Cap | Blind Math 30 | — | 22/30 (73.3%) | — | — | Tụt Math -4 câu | **ROLLBACK NGAY** |
+| **9a** | **Bản chốt `Qwen3-4B-2507 + RAFT + Numeric Fallback`** | **BTC Sample 10** | **5/5 (100%)** | **1/1 (100%)** | **2/2 (100%)** | **2/2 (100%)** | **10/10 (100.0%)** | Đảo ngẫu nhiên A/B/C/D |
+| **9b** | **Bản chốt `Qwen3-4B-2507 + RAFT + Numeric Fallback`** | **Golden 30** | **12/12 (100%)** | **8/8 (100%)** | **6/6 (100%)** | **4/4 (100%)** | **30/30 (100.0%)** | Vượt cả `Qwen2.5-7B` (29/30) |
+| **9c** | **Bản chốt `Qwen3-4B-2507 + RAFT + Numeric Fallback`** | **Blind 120 (30×4)** | **30/30 (100%)** | **28/30 (93.3%)** | **26/30 (86.7%)** | **30/30 (100%)** | **114/120 (95.0%)** | Độc lập, 0% rò rỉ |
+| **TỔNG** | **Hệ thống chốt đi thi `ICTU.QTech` (`5.16B ≤ 7.0B`)** | **160 câu LIVE** | **47/47 (100%)** | **37/39 (94.9%)** | **34/38 (89.5%)** | **36/36 (100%)** | **154/160 (96.25%)** | **~1.5–2.5s/câu trên L40/A30** |
 
 ### 6.3. Bài học kỹ thuật rút ra từ Ablation
-1. **`per_option_boost` gây nhiễu ngữ cảnh:** Truy xuất riêng từng phương án nhiễu (VD: `"A) 50 bit"`, `"C) 10BASE2"`) đẩy các trang lõi và bảng công thức ra khỏi Top-k, làm giảm độ chính xác từ `90.0% → 76.7%`. Do đó đội thi giữ chiến lược *Pure Option-Aware Hybrid + Cross-Encoder*.
-2. **Zero-shot Option-Wise không phù hợp khi chưa fine-tune classification head:** Tách lẻ từng phương án khiến mô hình 7B zero-shot trở nên quá khắt khe và loại nhầm phương án đúng ở câu `multi` (`83.3% → 16.7%`).
-3. **Đánh đổi giữa Reasoning Model (`Qwen3-4B`) và `Qwen2.5-7B + RAFT QLoRA`:** `Qwen3-4B` Thinking Mode sinh chuỗi `<think>` quá dài (TB `123.8s`, vượt trần `90s` và bị cắt ngang ở câu toán Q13/Q17). Trong khi đó `Qwen2.5-7B + RAFT QLoRA v2` vừa đạt **96.7%**, vừa chạy nhanh và hoàn toàn ổn định ở chế độ `votes=1` (TB `28.7s` trên 4-bit Transformers; ~6–10s trên `vLLM`).
+1. **`per_option_boost` gây nhiễu ngữ cảnh:** Truy xuất riêng từng phương án nhiễu đẩy trang lõi ra khỏi Top-k (`90.0% → 76.7%`).
+2. **Zero-shot Option-Wise không phù hợp khi chưa fine-tune:** Tách lẻ từng phương án làm tụt điểm `multi` xuống `16.7%`.
+3. **Non-Thinking `Qwen3-4B-Instruct-2507` + RAFT QLoRA vượt trội cả Thinking Mode lẫn `Qwen2.5-7B`:** Trong khi Thinking Mode vượt trần 90s (`123.8s`) và `Qwen2.5-7B` vượt tổng tham số 7B (`8.75B`), bản `Qwen3-4B-Instruct-2507` (Non-Thinking) + RAFT QLoRA đạt **tổng `5.16B ≤ 7.0B`**, **154/160 (96.25%)** và nhanh gấp đôi (~1.5–2.5s/câu trên L40/A30).
+4. **Không ép `repetition_penalty` khi có sinh code `<python>`:** Làm hỏng cú pháp tính toán toán học (`26/30 → 22/30`), trong khi `_match_numeric_option()` fallback mang lại bước nhảy không rủi ro (`152/160 → 154/160`).
 
 ---
 
-## 7. Đóng gói Triển khai 100% Offline
+## 7. Đóng gói Triển khai 100% Offline trên Docker Hub (`hoang30`, Port `9014`)
 
-Hệ thống được đóng gói gọn sạch bằng Docker (`Dockerfile`, `.dockerignore`, `docker-compose.yml`, `DEPLOY_OFFLINE.md`):
+Hệ thống được đóng gói gọn sạch thành 2 image công khai trên Docker Hub (`Dockerfile`, `Dockerfile.vllm`, `.dockerignore`, `docker-compose.yml`, `DEPLOY_OFFLINE.md`):
 - **Tách biệt 2 dịch vụ trên mạng nội bộ `internal: true` (chặn 100% Internet):**
-  1. `vllm`: Phục vụ `Qwen2.5-7B-Instruct` nạp động adapter `qwen25_7b_raft_lora_v2` (`--enable-lora --dtype half`).
-  2. `rag-harness`: Chứa toàn bộ mã nguồn, chỉ mục `1.070` chunks, trọng số `Vietnamese_Embedding` & `Vietnamese_Reranker`, API FastAPI (`/health`, `/solve`, `/solve_batch`) và CLI `scripts/predict.py`.
-- Toàn bộ quy trình kiểm chứng ngoại tuyến (`docker run --network none`) đảm bảo khả năng tái lập và cài đặt tức thì trên hạ tầng GPU của Ban Tổ chức.
+  1. `hoang30/ictu-qtech-vllm:2026`: Phục vụ `Qwen/Qwen3-4B-Instruct-2507` (`bfloat16`, `--enable-prefix-caching`) nạp sẵn adapter `qwen3_4b_2507_raft_lora` (118 MB) đóng gói bên trong image.
+  2. `hoang30/ictu-qtech-rag:2026`: Chứa toàn bộ mã nguồn, chỉ mục **1.185 chunks** + **Visual SIFT 115 trang hình**, trọng số `Vietnamese_Embedding` & `Vietnamese_Reranker`, `Tesseract OCR (vie+eng)`, `AST Python Calculator`, Web UI Port **`9014`** (`/`, `/health`, `/solve`, `/solve_batch`, `/ocr_question`, `/match_figure`).
+- Toàn bộ quy trình kiểm chứng ngoại tuyến (`docker run --rm --network none hoang30/ictu-qtech-rag:2026`) đạt **PASS 100%**: Calculator `8/8`, Retrieval `30/30 (Hit@5=100%)`, Visual SIFT `20/20`, Screen-Capture OCR `110/110`, Web UI E2E `7/7`. Triển khai trên Server GPU BTC chỉ với **1 lệnh duy nhất: `docker compose up -d`**.

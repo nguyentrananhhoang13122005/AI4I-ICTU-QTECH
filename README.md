@@ -12,7 +12,8 @@
 | **Dense Embedding** | `AITeamVN/Vietnamese_Embedding` | `0.568B` | 100% Offline |
 | **Cross-Encoder Reranker** | `AITeamVN/Vietnamese_Reranker` | `0.568B` | 100% Offline |
 | **LLM + RAFT QLoRA Adapter** | `Qwen/Qwen3-4B-Instruct-2507` (Apache-2.0) + LoRA (`r=16`) | `4.022B` | 100% Offline |
-| **Visual Figure Matcher** | OpenCV SIFT + RANSAC Similarity (`estimateAffinePartial2D`) | `0B` | 0 VRAM, CPU |
+| **Screen-Capture OCR (Meet)** | `Tesseract LSTM (vie+eng)` — tự tách 2 cột & sửa ký hiệu kỹ thuật | `0.002B` | 0 VRAM, ~0.25s CPU |
+| **Visual Figure Matcher** | OpenCV SIFT + RANSAC Similarity (`estimateAffinePartial2D`) | `0B` | 0 VRAM, ~0.47s CPU |
 | **Python Calculator Sandbox** | AST-restricted sandbox (13 công thức chuẩn giáo trình) | `0B` | Cô lập tuyệt đối |
 | **TỔNG TOÀN BỘ PIPELINE** | **Toàn hệ thống từ input → output** | **`5.16B ≤ 7.0B`** | **Đạt 100% thể lệ BTC** |
 
@@ -31,6 +32,8 @@
 | **TỔNG CỘNG 160 CÂU LIVE** | **`154/160 (96.25%)`** | **Single `47/47 (100%)`** · **True/False `36/36 (100%)`** · **Math `37/39 (94.9%)`** · **Multi `34/38 (89.5%)`** |
 
 - **Kiểm định chống rò rỉ dữ liệu (`eval/audit_qwen3_4b_forensic.py`):** `0/160` câu trùng hoặc tương đồng cao với 210 mẫu huấn luyện RAFT (`avg_max_jaccard = 0.11–0.22`).
+- **Kiểm chứng Screen-Capture OCR (110 ảnh giả lập Google Meet, 6 kiểu slide khó):** **`110/110 (100.0%)`** tách đúng đủ đáp án & khớp router, **`18/18 (100.0%)`** bảo toàn chính xác tuyệt đối chữ số câu Toán (~0.25s CPU, 0 VRAM).
+- **Kiểm chứng Visual Figure Matching (OpenCV SIFT):** **`20/20 (100.0%)`** ảnh cắt sơ đồ (~0.47s CPU, 0 VRAM).
 - **Tốc độ dự kiến trên NVIDIA L40 / A30 (`vLLM bfloat16 + --enable-prefix-caching`):** **~1.5–2.5 giây/câu** (chiếm ~8 GB VRAM).
 
 ---
@@ -46,9 +49,9 @@ docker-compose up -d
 ```
 
 - **Web UI thi đấu (1 tab duy nhất):** `http://<server-ip>:9014/`
-  - Hỗ trợ **Quick-Paste** tách tự động câu hỏi + A/B/C/D (`Ctrl+Enter`), **tự ánh xạ Đúng/Sai → A/B**, **dán ảnh cắt `Ctrl+V`** nhận diện Hình X.Y, và khung **📖 Xem trích đoạn giáo trình gốc** để đối chiếu trực tiếp.
+  - Hỗ trợ **dán ảnh chụp màn hình Google Meet `Ctrl+V`** 2 chế độ (`📝 OCR đọc chữ ~0.25s` mặc định & `🔍 Khớp hình vẽ trong sách ~0.47s`), **Quick-Paste** tách tự động câu hỏi + A/B/C/D (`Ctrl+Enter`), **tự ánh xạ Đúng/Sai → A/B**, và khung **📖 Xem trích đoạn giáo trình gốc** để đối chiếu trực tiếp.
 - **Health check:** `GET http://<server-ip>:9014/health`
-- **API giải câu hỏi:** `POST http://<server-ip>:9014/solve`
+- **API:** `POST /solve`, `POST /solve_batch`, `POST /ocr_question`, `POST /match_figure`
 
 ---
 
@@ -70,7 +73,7 @@ docker-compose up -d
 ├── src/
 │   ├── api/server.py               # FastAPI + Web UI Port 9014 (100% Offline)
 │   ├── harness/                    # router.py, calculator.py (AST Sandbox), solver.py
-│   ├── retrieval/                  # tokenizer.py, retriever.py, visual_matcher.py
+│   ├── retrieval/                  # tokenizer.py, retriever.py, visual_matcher.py, screen_ocr.py
 │   ├── ingest/                     # quality_gate.py, clean_and_patch.py, chunker.py, figures
 │   └── train/                      # generate_raft_data.py, train_qlora.py
 ├── data/
