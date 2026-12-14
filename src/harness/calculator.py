@@ -24,9 +24,12 @@ def calc_mtbf(n_bits: float, v_bps: float, R: float) -> float:
     """T_MTBF (giây) = n / (v * R)."""
     return n_bits / (v_bps * R)
 
-def calc_efficiency(m_data_bits: float, n_total_bits: float, p_ber: float) -> float:
+def calc_efficiency(m_data_bits: float = None, n_total_bits: float = None, p_ber: float = None, **kwargs) -> float:
     """Hiệu suất truyền dữ liệu E = m * (1 - p)^n / n."""
-    return m_data_bits * ((1.0 - p_ber) ** n_total_bits) / n_total_bits
+    m = m_data_bits if m_data_bits is not None else kwargs.get("m")
+    n = n_total_bits if n_total_bits is not None else kwargs.get("n")
+    p = p_ber if p_ber is not None else kwargs.get("p")
+    return m * ((1.0 - p) ** n) / n
 
 def calc_crc(data_bits: str, poly_bits: str) -> dict[str, str]:
     """Chia đa thức nhị phân (XOR không nhớ) theo mục 2.6.4."""
@@ -64,17 +67,24 @@ def calc_bit_stuffing(bits: str, n_ones: int = 5) -> str:
             cnt = 0
     return "".join(out)
 
-def calc_nyquist(H_hz: float, X_levels: float) -> float:
+def calc_nyquist(H_hz: float = None, X_levels: float = None, **kwargs) -> float:
     """Định lý Nyquist (bit/s): 2 * H * log2(X)."""
-    return 2.0 * H_hz * math.log2(X_levels)
+    h = H_hz if H_hz is not None else kwargs.get("H", kwargs.get("h"))
+    x = X_levels if X_levels is not None else kwargs.get("X", kwargs.get("x"))
+    return 2.0 * h * math.log2(x)
 
-def calc_shannon(H_hz: float, snr_linear: float) -> float:
+def calc_shannon(H_hz: float = None, snr_linear: float = None, **kwargs) -> float:
     """Định lý Shannon (bit/s): H * log2(1 + S/N)."""
-    return H_hz * math.log2(1.0 + snr_linear)
+    h = H_hz if H_hz is not None else kwargs.get("H", kwargs.get("h"))
+    snr = snr_linear if snr_linear is not None else kwargs.get("snr", kwargs.get("SNR", kwargs.get("S_N")))
+    return h * math.log2(1.0 + snr)
 
-def calc_asi_cycle_ms(num_slaves: int = 31, extra_frames: int = 2, errors: int = 0, bits_per_tx: int = 25, bit_us: float = 6.0) -> float:
+def calc_asi_cycle_ms(num_slaves: int = None, extra_frames: int = None, errors: int = None, bits_per_tx: int = 25, bit_us: float = 6.0, **kwargs) -> float:
     """Chu kỳ bus AS-i (ms): (num_slaves + extra_frames + errors) * bits_per_tx * bit_us / 1000."""
-    return (num_slaves + extra_frames + errors) * bits_per_tx * bit_us / 1000.0
+    sl = num_slaves if num_slaves is not None else kwargs.get("slaves", 31)
+    ex = extra_frames if extra_frames is not None else kwargs.get("extra", 2)
+    er = errors if errors is not None else kwargs.get("err", 0)
+    return (sl + ex + er) * bits_per_tx * bit_us / 1000.0
 
 def calc_beb_prob(collision_num: int) -> float:
     """Xác suất 2 trạm xung đột tới lần thứ i theo thuật toán BEB Ethernet (tr.231)."""
