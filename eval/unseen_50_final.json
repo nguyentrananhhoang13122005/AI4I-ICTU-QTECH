@@ -1,0 +1,711 @@
+[
+  {
+    "id": "XS01",
+    "type": "single",
+    "question": "Trong chuẩn PROFIBUS-DP, kích thước tối đa của dữ liệu đầu vào (input) cho mỗi trạm tớ (slave) là bao nhiêu byte?",
+    "options": [
+      "A) 64 byte",
+      "B) 128 byte",
+      "C) 246 byte",
+      "D) 512 byte"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XS02",
+    "type": "single",
+    "question": "Trong mạng PROFIBUS-FMS/DP, ký tự phân định đầu khung SD4 (dùng cho bức điện thẻ bài Token) có giá trị mã Hex bằng bao nhiêu?",
+    "options": [
+      "A) 10H",
+      "B) 68H",
+      "C) A2H",
+      "D) DCH"
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "XS03",
+    "type": "single",
+    "question": "Trong mạng PROFIBUS-PA theo chuẩn MBP, chiều dài tối đa của một đoạn mạng (không dùng bộ lặp) đạt bao nhiêu mét?",
+    "options": [
+      "A) 400 m",
+      "B) 1200 m",
+      "C) 1900 m",
+      "D) 5000 m"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XS04",
+    "type": "single",
+    "question": "Trong mạng CAN, khung dữ liệu chuẩn (CAN 2.0A) có độ dài mã định danh (ID) là bao nhiêu bit?",
+    "options": [
+      "A) 8 bit",
+      "B) 11 bit",
+      "C) 16 bit",
+      "D) 29 bit"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XS05",
+    "type": "single",
+    "question": "Trong mạng DeviceNet (Mục 4.3), số lượng trạm tối đa (địa chỉ MAC-ID từ 0 đến 63) trên một mạng là bao nhiêu?",
+    "options": [
+      "A) 31 trạm",
+      "B) 64 trạm",
+      "C) 126 trạm",
+      "D) 247 trạm"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XS06",
+    "type": "single",
+    "question": "Trong chuẩn Modbus nối tiếp, địa chỉ số 0 được dành riêng cho mục đích gì?",
+    "options": [
+      "A) Địa chỉ của trạm chủ Master",
+      "B) Địa chỉ quảng bá (Broadcast) tới tất cả các trạm tớ",
+      "C) Địa chỉ báo lỗi khung",
+      "D) Địa chỉ của bộ lặp Repeater"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XS07",
+    "type": "single",
+    "question": "Trong mạng Modbus Plus, tốc độ truyền dữ liệu cố định đạt bao nhiêu?",
+    "options": [
+      "A) 31,25 kbit/s",
+      "B) 167 kbit/s",
+      "C) 500 kbit/s",
+      "D) 1 Mbit/s"
+    ],
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "XS08",
+    "type": "single",
+    "question": "Trong hệ thống INTERBUS, tốc độ truyền dữ liệu chuẩn phổ biến nhất của vòng chính là bao nhiêu?",
+    "options": [
+      "A) 31,25 kbit/s",
+      "B) 167 kbit/s",
+      "C) 500 kbit/s",
+      "D) 12 Mbit/s"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XS09",
+    "type": "single",
+    "question": "Trong mạng AS-i, mỗi trạm tớ (slave) có thể nối tối đa 4 thiết bị vào/ra, nên với 31 trạm tớ chuẩn cơ bản hệ thống hỗ trợ tối đa bao nhiêu kênh vào số và kênh ra số?",
+    "options": [
+      "A) 62 kênh vào số và 62 kênh ra số",
+      "B) 124 kênh vào số và 124 kênh ra số",
+      "C) 248 kênh vào số và 248 kênh ra số",
+      "D) 31 kênh vào số và 31 kênh ra số"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XS10",
+    "type": "single",
+    "question": "Trong chuẩn Foundation Fieldbus H1, tổng số trạm tối đa trên toàn mạng (khi sử dụng tối đa 4 bộ lặp) là bao nhiêu?",
+    "options": [
+      "A) 64 trạm",
+      "B) 126 trạm",
+      "C) 240 trạm",
+      "D) 512 trạm"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XS11",
+    "type": "single",
+    "question": "Trong Ethernet IEEE 802.3 (10 Mbit/s), sau tối đa bao nhiêu lần xảy ra xung đột liên tiếp thì thuật toán BEB dừng thử lại và báo lỗi truyền?",
+    "options": [
+      "A) 8 lần",
+      "B) 10 lần",
+      "C) 16 lần",
+      "D) 32 lần"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XS12",
+    "type": "single",
+    "question": "Trong khung MAC của Ethernet IEEE 802.3, chiều dài tối thiểu của một khung hợp lệ (tính từ địa chỉ đích đến hết FCS) là bao nhiêu byte?",
+    "options": [
+      "A) 32 byte",
+      "B) 46 byte",
+      "C) 64 byte",
+      "D) 128 byte"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XS13",
+    "type": "single",
+    "question": "Trong chuẩn truyền dẫn RS-422 (EIA/TIA-422B), một bộ phát có thể cấp tín hiệu đồng thời cho tối đa bao nhiêu bộ thu?",
+    "options": [
+      "A) 1 bộ thu",
+      "B) 10 bộ thu",
+      "C) 32 bộ thu",
+      "D) 64 bộ thu"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XS14",
+    "type": "single",
+    "question": "Trong kỹ thuật truyền dẫn RS-232, vùng điện áp nào sau đây được coi là vùng không xác định (vùng quá độ)?",
+    "options": [
+      "A) Từ -3V đến +3V",
+      "B) Từ +3V đến +15V",
+      "C) Từ -15V đến -3V",
+      "D) Từ +15V đến +25V"
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "XS15",
+    "type": "single",
+    "question": "Trong giao thức HART, hai tần số FSK dùng để biểu diễn bit logic 1 và bit logic 0 lần lượt là bao nhiêu?",
+    "options": [
+      "A) 1000 Hz (bit 1) và 2000 Hz (bit 0)",
+      "B) 1200 Hz (bit 1) và 2200 Hz (bit 0)",
+      "C) 2400 Hz (bit 1) và 4800 Hz (bit 0)",
+      "D) 500 Hz (bit 1) và 1500 Hz (bit 0)"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XU01",
+    "type": "multi",
+    "question": "Những hệ thống bus nào sau đây hỗ trợ sử dụng cáp quang làm môi trường truyền dẫn? (Chọn nhiều đáp án)",
+    "options": [
+      "A) PROFIBUS-DP",
+      "B) INTERBUS",
+      "C) Ethernet (10BASE-F / 100BASE-FX)",
+      "D) AS-i (cáp dẹt vàng chuẩn cơ bản)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU02",
+    "type": "multi",
+    "question": "Những chuẩn bus nào sau đây cho phép ĐỒNG TẢI NGUỒN NUÔI trực tiếp trên cùng đường dây tín hiệu? (Chọn nhiều đáp án)",
+    "options": [
+      "A) PROFIBUS-PA",
+      "B) Foundation Fieldbus H1",
+      "C) AS-i",
+      "D) RS-232C chuẩn"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU03",
+    "type": "multi",
+    "question": "Những đặc điểm nào sau đây ĐÚNG về chuẩn PROFIBUS-PA (Mục 4.1)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Sử dụng kỹ thuật truyền dẫn MBP tốc độ cố định 31,25 kbit/s",
+      "B) Đáp ứng yêu cầu an toàn cháy nổ (EEx ia/ib) trong công nghiệp quá trình",
+      "C) Sử dụng mã hóa bit Manchester và mạch chặn đầu cuối RC (100 Ohm + 2 uF)",
+      "D) Chạy ở tốc độ tối đa 12 Mbit/s trên cáp đồng trục dày"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU04",
+    "type": "multi",
+    "question": "Những đặc điểm nào sau đây ĐÚNG về hệ thống mạng CAN (Mục 4.2)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Truy nhập bus CSMA/CA với bit 0 trội thắng bit 1 lặn",
+      "B) Mã hóa bit NRZ kết hợp nhồi bit sau 5 bit giống nhau liên tiếp",
+      "C) Kiểm soát lỗi khung bằng CRC 15 bit và dữ liệu mỗi khung từ 0 đến 8 byte",
+      "D) Sử dụng cơ chế chuyển thẻ bài Token Passing giữa các trạm chủ"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU05",
+    "type": "multi",
+    "question": "Những phát biểu nào sau đây ĐÚNG về chuẩn Modbus nối tiếp (Mục 4.4)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Hoạt động theo cơ chế hỏi/đáp Master/Slave",
+      "B) Hỗ trợ tối đa 247 địa chỉ trạm tớ (địa chỉ 1 đến 247)",
+      "C) Có 2 chế độ truyền chính là Modbus RTU và Modbus ASCII",
+      "D) Chỉ chạy được trên cấu trúc mạch vòng quang kín"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU06",
+    "type": "multi",
+    "question": "Những phương pháp chặn đầu cuối (Termination) nào có mặt trong Hình 2.45 cho RS-485/422? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Chặn song song bằng điện trở đơn",
+      "B) Chặn nối tiếp RC giúp giảm tiêu hao nguồn DC",
+      "C) Chặn tin cậy (fail-safe biasing) tạo thiên áp khi bus rỗi",
+      "D) Chặn bằng biến áp xung cao áp 220V"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU07",
+    "type": "multi",
+    "question": "Những phát biểu nào sau đây ĐÚNG về chuẩn RS-232 (Mục 2.8)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Truyền dẫn không đối xứng so với đất chung",
+      "B) Sử dụng logic âm: +3V đến +15V là logic 0 và -15V đến -3V là logic 1",
+      "C) Chỉ hỗ trợ liên kết điểm-điểm (1 phát – 1 thu)",
+      "D) Hỗ trợ nối đa điểm tới 32 trạm trên khoảng cách 1200 m"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU08",
+    "type": "multi",
+    "question": "Những ưu điểm nào sau đây ĐÚNG về mã hóa Manchester / Manchester-II (Mục 2.7)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Tự mang thông tin đồng bộ nhịp (clock) trong mỗi chu kỳ bit",
+      "B) Triệt tiêu hoàn toàn thành phần dòng một chiều (DC)",
+      "C) Cho phép đồng tải nguồn nuôi trên đường dây tín hiệu",
+      "D) Dải tần số chiếm dụng chỉ bằng một nửa so với NRZ"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU09",
+    "type": "multi",
+    "question": "Những lớp nào sau đây thuộc mô hình quy chiếu ISO/OSI 7 lớp (Chương 2)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Lớp Liên kết dữ liệu (Data Link — gồm MAC và LLC)",
+      "B) Lớp Mạng (Network)",
+      "C) Lớp Ứng dụng (Application)",
+      "D) Lớp Điều khiển PID"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU10",
+    "type": "multi",
+    "question": "Những phương pháp nào sau đây thuộc nhóm truy nhập bus NGẪU NHIÊN (phân tán)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) CSMA/CD",
+      "B) CSMA/CA",
+      "C) TDMA",
+      "D) Master/Slave"
+    ],
+    "answer": [
+      "A",
+      "B"
+    ]
+  },
+  {
+    "id": "XU11",
+    "type": "multi",
+    "question": "Những phát biểu nào sau đây ĐÚNG về cáp đôi dây xoắn (Mục 3.1)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Việc xoắn đôi hai dây giúp giảm nhiễu cảm ứng và nhiễu xuyên âm",
+      "B) Cáp STP có lớp vỏ bọc chống nhiễu điện từ tốt hơn cáp UTP",
+      "C) Được sử dụng rộng rãi trong RS-485, PROFIBUS-DP và Ethernet 10BASE-T",
+      "D) Miễn nhiễm tuyệt đối 100% với mọi loại nhiễu điện từ như cáp quang"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU12",
+    "type": "multi",
+    "question": "Những đặc điểm nào sau đây ĐÚNG về công nghệ OPC cổ điển (Chương 5)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Xây dựng dựa trên nền tảng COM/DCOM của Microsoft Windows",
+      "B) Gồm các đặc tả tiêu biểu như OPC DA, OPC A&E và OPC HDA",
+      "C) Tạo giao diện phần mềm chuẩn hóa giữa thiết bị tầng dưới và SCADA/HMI tầng trên",
+      "D) Là một chuẩn cáp vật lý chạy ở Lớp 1 thay thế RS-485"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU13",
+    "type": "multi",
+    "question": "Những đặc điểm nào sau đây ĐÚNG về mạng DeviceNet (Mục 4.3)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Xây dựng trên nền Lớp 1 và Lớp 2 của mạng CAN",
+      "B) Hỗ trợ 3 mức tốc độ truyền: 125 kbit/s, 250 kbit/s và 500 kbit/s",
+      "C) Sử dụng mô hình đối tượng CIP và chỉ dùng khung chuẩn CAN 11 bit",
+      "D) Sử dụng mã hóa APM trên cáp dẹt 2 dây màu vàng không cần trở chặn"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU14",
+    "type": "multi",
+    "question": "Những chuẩn bus nào sau đây sử dụng phương pháp truy nhập bus Master/Slave (ít nhất ở nhánh trạm tớ)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Modbus (nối tiếp)",
+      "B) AS-i",
+      "C) PROFIBUS-DP (giữa Master và Slave)",
+      "D) Ethernet IEEE 802.3 (CSMA/CD)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XU15",
+    "type": "multi",
+    "question": "Những phát biểu nào sau đây ĐÚNG về mô hình phân cấp 5 cấp mạng trong xí nghiệp công nghiệp (Chương 1)? (Chọn nhiều đáp án)",
+    "options": [
+      "A) Cấp thấp nhất là cấp chấp hành – cảm biến (cấp trường) yêu cầu thời gian thực khắt khe",
+      "B) Cấp trên cùng là cấp quản lý công ty (ERP) trao đổi lượng dữ liệu lớn",
+      "C) Cấp điều hành sản xuất (MES) nằm giữa cấp giám sát và cấp quản lý công ty",
+      "D) Càng xuống cấp thấp thì dung lượng mỗi gói tin càng lớn (hàng trăm MB)"
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  {
+    "id": "XM01",
+    "type": "math",
+    "question": "Với cáp Polyethylen có hệ số tốc độ k ≈ 0,67 (k·c = 200.000.000 m/s), thời gian lan truyền tín hiệu T_s trên đoạn dây dài l = 600 m bằng bao nhiêu µs?",
+    "options": [
+      "A) 1.5 µs",
+      "B) 2.0 µs",
+      "C) 3.0 µs",
+      "D) 6.0 µs"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XM02",
+    "type": "math",
+    "question": "Theo điều kiện ràng buộc của phương pháp CSMA/CA (l·v < 100.000.000), nếu tốc độ truyền là v = 250 kbit/s thì chiều dài dây dẫn tối đa phải nhỏ hơn bao nhiêu mét?",
+    "options": [
+      "A) 200 m",
+      "B) 400 m",
+      "C) 500 m",
+      "D) 800 m"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XM03",
+    "type": "math",
+    "question": "Trong mạng CSMA/CD có tốc độ truyền v = 100 Mbit/s và chiều dài dây dẫn l = 200 m (k·c = 2×10^8 m/s), chiều dài bức điện tối thiểu n để phát hiện xung đột phải lớn hơn bao nhiêu bit?",
+    "options": [
+      "A) 100 bit",
+      "B) 200 bit",
+      "C) 400 bit",
+      "D) 512 bit"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XM04",
+    "type": "math",
+    "question": "Theo định lý Nyquist cho kênh truyền không nhiễu có băng thông H = 5 kHz và số mức tín hiệu X = 8, tốc độ truyền bit tối đa đạt bao nhiêu kbit/s?",
+    "options": [
+      "A) 15 kbit/s",
+      "B) 20 kbit/s",
+      "C) 30 kbit/s",
+      "D) 40 kbit/s"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XM05",
+    "type": "math",
+    "question": "Theo định lý Shannon cho kênh truyền có nhiễu với băng thông H = 10 kHz và tỷ số tín hiệu trên nhiễu S/N = 31, tốc độ truyền bit tối đa đạt bao nhiêu kbit/s?",
+    "options": [
+      "A) 30 kbit/s",
+      "B) 40 kbit/s",
+      "C) 50 kbit/s",
+      "D) 60 kbit/s"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XM06",
+    "type": "math",
+    "question": "Tính phần dư CRC (R) khi chia đa thức nhị phân (XOR không nhớ) cho dãy bit nguồn I = 110100 với đa thức phát G = 1011.",
+    "options": [
+      "A) 100",
+      "B) 101",
+      "C) 110",
+      "D) 001"
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "XM07",
+    "type": "math",
+    "question": "Trong mạng AS-i có 20 trạm tớ (cộng thêm 2 bức điện quản trị mặc định, mỗi giao dịch 25 bit, mỗi bit 6 µs) và trung bình có 1 bức điện lỗi phải gửi lại mỗi chu kỳ, thời gian chu kỳ bus bằng bao nhiêu ms?",
+    "options": [
+      "A) 3.00 ms",
+      "B) 3.30 ms",
+      "C) 3.45 ms",
+      "D) 3.60 ms"
+    ],
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "XM08",
+    "type": "math",
+    "question": "Một mạng truyền thông có chiều dài bức điện n = 64 bit, tốc độ truyền v = 500.000 bit/s và tỉ lệ lỗi còn lại R = 10^-9. Thời gian trung bình giữa hai lần lỗi T_MTBF bằng bao nhiêu giây?",
+    "options": [
+      "A) 64000 giây",
+      "B) 128000 giây",
+      "C) 256000 giây",
+      "D) 1280000 giây"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XM09",
+    "type": "math",
+    "question": "Một bức điện có m = 12 bit dữ liệu thực, tổng độ dài n = 16 bit và tỉ lệ lỗi bit p = 0.005. Hiệu suất truyền dữ liệu E xấp xỉ bằng bao nhiêu phần trăm?",
+    "options": [
+      "A) 69.2%",
+      "B) 75.0%",
+      "C) 61.5%",
+      "D) 82.4%"
+    ],
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "XM10",
+    "type": "math",
+    "question": "Cho dãy bit dữ liệu I = 1011011. Giá trị bit kiểm tra chẵn lẻ (Parity chẵn — even parity) cần bổ sung bằng bao nhiêu?",
+    "options": [
+      "A) 0",
+      "B) 1",
+      "C) 2",
+      "D) Không xác định"
+    ],
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "XT01",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Trong mạng PROFIBUS-DP, khi sử dụng tối đa 9 bộ lặp (10 đoạn mạng), tổng số trạm tối đa có thể kết nối là 126 trạm.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ]
+  },
+  {
+    "id": "XT02",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Chuẩn AS-i yêu cầu bắt buộc phải lắp điện trở chặn đầu cuối 120 Ohm ở cả hai đầu của mọi nhánh cáp dẹt màu vàng.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Sai"
+    ]
+  },
+  {
+    "id": "XT03",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Trong mạng CAN, khi hai trạm cùng truyền đồng thời lên bus, bit trội (logic 0) sẽ lấn át bit lặn (logic 1) nên mã định danh ID càng nhỏ có mức ưu tiên càng cao.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ]
+  },
+  {
+    "id": "XT04",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Mã hóa bit NRZ có khả năng triệt tiêu hoàn toàn thành phần dòng một chiều (DC) nên rất thích hợp để đồng tải nguồn nuôi.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Sai"
+    ]
+  },
+  {
+    "id": "XT05",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Trong chuẩn RS-485, điện trở đầu cuối 100–120 Ohm chỉ được lắp đặt tại hai đầu cuối của đường trục bus chứ không lắp ở từng trạm trung gian.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ]
+  },
+  {
+    "id": "XT06",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Bộ lặp (Repeater) hoạt động ở Lớp 3 (Lớp Mạng) của mô hình OSI và thực hiện định tuyến gói tin theo địa chỉ IP.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Sai"
+    ]
+  },
+  {
+    "id": "XT07",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Trong chế độ Modbus ASCII, biện pháp kiểm soát lỗi khung thông báo là LRC 8 bit còn trong chế độ Modbus RTU là CRC 16 bit.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ]
+  },
+  {
+    "id": "XT08",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Ethernet 10BASE-T sử dụng cáp đôi dây xoắn theo cấu trúc vật lý hình sao qua Hub hoặc Switch với chiều dài mỗi đoạn tối đa 100 m.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ]
+  },
+  {
+    "id": "XT09",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Chuẩn RS-232 sử dụng logic dương, trong đó mức điện áp từ +3V đến +15V biểu diễn cho giá trị logic 1.",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Sai"
+    ]
+  },
+  {
+    "id": "XT10",
+    "type": "true_false",
+    "question": "Nhận định sau Đúng hay Sai: Trong chuẩn Foundation Fieldbus H1, trạm chủ điều phối lịch trình truy nhập bus cho toàn mạng được gọi là LAS (Link Active Scheduler).",
+    "options": [
+      "A) Đúng",
+      "B) Sai"
+    ],
+    "answer": [
+      "Đúng"
+    ]
+  }
+]
