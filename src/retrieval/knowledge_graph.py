@@ -142,10 +142,10 @@ KG_ENTITIES: dict[str, dict] = {
         "aliases": ["profibus-fms", "profibus fms"],
         "page": "Chương 4 — Mục 4.1 (tr.155–156)",
         "facts": [
-            "Truyền dẫn: RS-485 hoặc cáp quang; Truy nhập: Token Passing",
+            "Truyền dẫn: RS-485 hoặc cáp quang; Mã hóa bit: NRZ; Truy nhập: Token Passing",
             "Mô hình OSI: Lớp 1, Lớp 2 (FDL) và Lớp 7 (FMS/LLI); ứng dụng giao tiếp đa năng giữa các bộ điều khiển/máy tính",
         ],
-        "tags": ["rs-485", "token passing", "lớp 7"],
+        "tags": ["rs-485", "nrz", "token passing", "lớp 7"],
     },
     "CAN & DeviceNet": {
         "aliases": ["can bus", "mạng can", "chuẩn can", "canopen", "devicenet", "cip"],
@@ -171,10 +171,10 @@ KG_ENTITIES: dict[str, dict] = {
         "aliases": ["interbus"],
         "page": "Chương 4 — Mục 4.5 (tr.195–202)",
         "facts": [
-            "Cấu trúc vòng (Ring) chủ động (thanh ghi dịch nối tiếp), truyền dẫn RS-485 hoặc cáp quang",
+            "Cấu trúc vòng (Ring) chủ động (thanh ghi dịch nối tiếp), truyền dẫn RS-485 hoặc cáp quang, mã hóa bit NRZ (mạch vòng chính)",
             "Truyền song công toàn phần (Full-duplex) trong 1 chu kỳ quét vòng; tốc độ 500 kbit/s hoặc 2 Mbit/s; tối đa 512 thiết bị; CRC-16",
         ],
-        "tags": ["rs-485", "cáp quang", "ring", "cấu trúc vòng", "full-duplex", "crc"],
+        "tags": ["rs-485", "nrz", "cáp quang", "ring", "cấu trúc vòng", "full-duplex", "crc"],
     },
     "AS-i": {
         "aliases": ["as-i", "as-interface", "actuator sensor interface"],
