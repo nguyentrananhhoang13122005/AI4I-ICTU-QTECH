@@ -406,6 +406,12 @@ class RAGHarnessSolver:
             merged = list(visual_chunks) + [c for c in chunks if c.get("chunk_id") not in seen_ids]
             chunks = merged[: max(top_k, len(visual_chunks) + 4)]
         context = self.retriever.format_context(chunks, use_parent_for_top1=True, max_chars=8500)
+        if q_type == "multi" and os.environ.get("USE_KG", "1") == "1":
+            from src.retrieval.knowledge_graph import query_kg_context
+
+            kg_txt = query_kg_context(question, options, max_chars=950)
+            if kg_txt:
+                context = f'<doc id="kg" source="Đồ thị tri thức liên chương">\n{kg_txt}\n</doc>\n\n' + context
 
         # 2. Inference (Single pass for easy lookup; Self-Consistency for hard questions if budget allows)
         votes = []
