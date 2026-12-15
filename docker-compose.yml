@@ -1,31 +1,26 @@
 version: "3.8"
 
 # ICTU.QTech — AI4Industry Challenge 2026 (Port 9014)
-# Self-contained Docker Hub deployment: BTC only needs this single docker-compose.yml
-# and runs `docker-compose up -d` (ZERO host files required!).
-# Total inference params: 0.568B (Embed) + 0.568B (Rerank) + 4.022B (Qwen3-4B) = 5.16B <= 7.0B.
+# Single-image, single-service self-contained Docker Hub deployment.
+# BTC only needs this docker-compose.yml and runs `docker compose up -d` (ZERO host files required).
+# Total inference params: 0.568B (Embed) + 0.568B (Rerank) + 4.022B (Qwen3-4B) + 0.002B (OCR) = 5.16B <= 7.0B.
 
 services:
-  # 1. Local vLLM Engine serving Qwen3-4B-Instruct-2507 (bfloat16) + baked RAFT QLoRA Adapter
-  # Full pipeline params: 0.568B (Embed) + 0.568B (Rerank) + 4.022B (Qwen3-4B) = 5.16B <= 7.0B!
-  ictu-qtech-vllm:
-    image: hoang30/ictu-qtech-vllm:2026
-    container_name: ictu-qtech-vllm
+  ictu-qtech:
+    image: hoang30/ictu-qtech:2026
+    container_name: ictu-qtech
     restart: unless-stopped
     ipc: host
+    ports:
+      - "9014:8080"
     volumes:
       - ictu_qtech_hf_cache:/root/.cache/huggingface
-    command:
-      - --model=Qwen/Qwen3-4B-Instruct-2507
-      - --served-model-name=Qwen3-4B-Instruct-2507
-      - --enable-lora
-      - --lora-modules=qwen3-4b-raft=/models/raft_lora
-      - --max-lora-rank=16
-      - --dtype=bfloat16
-      - --max-model-len=6144
-      - --gpu-memory-utilization=0.80
-      - --enable-prefix-caching
-      - --port=8000
+    environment:
+      - VLLM_MODEL=Qwen/Qwen3-4B-Instruct-2507
+      - VLLM_SERVED_NAME=Qwen3-4B-Instruct-2507
+      - VLLM_DTYPE=bfloat16
+      - VLLM_MAX_MODEL_LEN=6144
+      - VLLM_GPU_MEM_UTIL=0.80
     deploy:
       resources:
         reservations:
@@ -33,33 +28,6 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
-    networks:
-      - ictu_qtech_net
-
-  # 2. ICTU.QTech 100% Offline RAG Harness Web App & API (Exposed on BTC-assigned Port 9014)
-  ictu-qtech-rag:
-    image: hoang30/ictu-qtech-rag:2026
-    container_name: ictu-qtech-rag
-    restart: unless-stopped
-    depends_on:
-      - ictu-qtech-vllm
-    environment:
-      - HF_HUB_OFFLINE=1
-      - TRANSFORMERS_OFFLINE=1
-      - LLM_BACKEND=openai
-      - LOCAL_LLM_BASE_URL=http://ictu-qtech-vllm:8000/v1
-      - LOCAL_LLM_MODEL=qwen3-4b-raft
-      - USE_RERANKER=1
-      - SELF_CONSISTENCY_VOTES=1
-      - RETRIEVER_DEVICE=cpu
-    ports:
-      - "9014:8080"
-    networks:
-      - ictu_qtech_net
 
 volumes:
   ictu_qtech_hf_cache:
-
-networks:
-  ictu_qtech_net:
-    driver: bridge
