@@ -172,7 +172,7 @@ KG_ENTITIES: dict[str, dict] = {
         "page": "Chương 4 — Mục 4.5 (tr.195–202)",
         "facts": [
             "Cấu trúc vòng (Ring) chủ động (thanh ghi dịch nối tiếp), truyền dẫn RS-485 hoặc cáp quang, mã hóa bit NRZ (mạch vòng chính)",
-            "Truyền song công toàn phần (Full-duplex) trong 1 chu kỳ quét vòng; tốc độ 500 kbit/s hoặc 2 Mbit/s; tối đa 512 thiết bị; CRC-16",
+            "Truyền song công toàn phần (Full-duplex) trong 1 chu kỳ quét vòng; tốc độ 500 kbit/s hoặc 2 Mbit/s; tối đa 256–512 thiết bị; FCS 32 bit (16 bit CRC + 16 bit CNTR)",
         ],
         "tags": ["rs-485", "nrz", "cáp quang", "ring", "cấu trúc vòng", "full-duplex", "crc"],
     },
@@ -209,7 +209,7 @@ KG_ENTITIES: dict[str, dict] = {
     },
     # ---------------- CHƯƠNG 5 ----------------
     "OPC & Chuẩn ứng dụng (Ch.5)": {
-        "aliases": ["opc", "opc-server", "opc-group", "opc-item", "hình 5.2", "mms", "iso 9506", "iec 61131", "fdt", "dtm", "eddl", "hart"],
+        "aliases": ["opc", "opc-server", "opc-group", "opc-item", "hình 5.2", "mms", "iso 9506", "iec 61131", "fdt", "dtm", "eddl", "hart", "tích hợp thiết bị"],
         "page": "Chương 5 (tr.240–265, Hình 5.2)",
         "facts": [
             "Kiến trúc phân cấp của một OPC-Server (Hình 5.2) gồm đầy đủ 3 đối tượng thành phần từ cao xuống thấp: OPC-Server, OPC-Group và OPC-Item",

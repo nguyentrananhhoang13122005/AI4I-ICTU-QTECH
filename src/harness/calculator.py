@@ -7,7 +7,8 @@ from typing import Any
 def calc_ts(l_m: float, eps: float = None, k: float = 0.67) -> float:
     """Thời gian lan truyền tín hiệu T_s (giây) = l / (k * c), c = 3e8 m/s."""
     if eps is not None:
-        k = 1.0 / math.sqrt(eps)
+        # Dielectric constant eps is always >= 1.0; if caller passes 0 < eps < 1 (e.g. k=0.67), treat as velocity factor k
+        k = eps if (0.0 < eps < 1.0) else (1.0 / math.sqrt(eps))
         return l_m / (k * 300_000_000.0)
     # Book simplification: T_s (s) = l / 200_000_000 when k ≈ 0.67
     return l_m / 200_000_000.0
@@ -31,10 +32,10 @@ def calc_efficiency(m_data_bits: float = None, n_total_bits: float = None, p_ber
     p = p_ber if p_ber is not None else kwargs.get("p")
     return m * ((1.0 - p) ** n) / n
 
-def calc_crc(data_bits: str, poly_bits: str) -> dict[str, str]:
+def calc_crc(data_bits, poly_bits) -> dict[str, str]:
     """Chia đa thức nhị phân (XOR không nhớ) theo mục 2.6.4."""
-    I = data_bits.strip().replace(" ", "")
-    G = poly_bits.strip().replace(" ", "")
+    I = str(data_bits).strip().replace(" ", "")
+    G = str(poly_bits).strip().replace(" ", "")
     r = len(G) - 1
     P = list(I + "0" * r)
     g_len = len(G)
@@ -45,18 +46,18 @@ def calc_crc(data_bits: str, poly_bits: str) -> dict[str, str]:
     R = "".join(P[-r:]) if r > 0 else ""
     return {"P": I + "0" * r, "remainder_R": R, "transmitted_D": I + R}
 
-def calc_parity(data_bits: str, mode: str = "even") -> int:
+def calc_parity(data_bits, mode: str = "even") -> int:
     """Tính bit chẵn lẻ (parity chẵn: p=0 nếu tổng bit 1 chẵn; parity lẻ: p=0 nếu lẻ)."""
-    ones = data_bits.count("1")
-    if mode.lower() in ("even", "chan", "chẵn"):
+    ones = str(data_bits).count("1")
+    if str(mode).lower() in ("even", "chan", "chẵn"):
         return 0 if ones % 2 == 0 else 1
     return 0 if ones % 2 == 1 else 1
 
-def calc_bit_stuffing(bits: str, n_ones: int = 5) -> str:
+def calc_bit_stuffing(bits, n_ones: int = 5) -> str:
     """Nhồi 1 bit 0 sau mỗi n_ones bit 1 liên tiếp (HDLC)."""
     out = []
     cnt = 0
-    for b in bits.strip():
+    for b in str(bits).strip():
         out.append(b)
         if b == "1":
             cnt += 1
@@ -82,8 +83,15 @@ def calc_shannon(H_hz: float = None, snr_linear: float = None, **kwargs) -> floa
 def calc_asi_cycle_ms(num_slaves: int = None, extra_frames: int = None, errors: int = None, bits_per_tx: int = 25, bit_us: float = 6.0, **kwargs) -> float:
     """Chu kỳ bus AS-i (ms): (num_slaves + extra_frames + errors) * bits_per_tx * bit_us / 1000."""
     sl = num_slaves if num_slaves is not None else kwargs.get("slaves", 31)
-    ex = extra_frames if extra_frames is not None else kwargs.get("extra", 2)
-    er = errors if errors is not None else kwargs.get("err", 0)
+    # If called with 2 positional args calc_asi_cycle_ms(slaves, errors), treat 2nd arg as errors with default extra=2!
+    if extra_frames is not None and errors is None and "extra" not in kwargs and "err" not in kwargs:
+        ex, er = 2, extra_frames
+    else:
+        ex = extra_frames if extra_frames is not None else kwargs.get("extra", 2)
+        er = errors if errors is not None else kwargs.get("err", 0)
+    # Per Hoàng Minh Sơn (p.210-211), AS-i bus cycle ALWAYS includes 2 default management frames
+    if ex == 0:
+        ex = 2
     return (sl + ex + er) * bits_per_tx * bit_us / 1000.0
 
 def calc_beb_prob(collision_num: int) -> float:

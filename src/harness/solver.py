@@ -9,19 +9,49 @@ from openai import OpenAI
 
 def _match_numeric_option(val, options: list[str]) -> Optional[list[str]]:
     """
-    Deterministic zero-risk fallback ONLY when a math LLM pass fails to emit valid JSON
-    even though the offline Python Calculator already produced an exact numeric result.
+    Deterministic exact matcher from Python Calculator result -> unique matching MCQ letter.
+    Handles int/float (including 0 for parity, unit scales s/ms/us/%, and CRC dict remainder_R).
+    Returns [letter] ONLY when strictly ONE option matches to avoid ambiguity.
     """
-    if not isinstance(val, (int, float)) or not options:
+    if not options:
+        return None
+    letters = ["A", "B", "C", "D"]
+
+    # Case 1: CRC dict or exact bit-string result
+    if isinstance(val, dict) and "remainder_R" in val:
+        val = val["remainder_R"]
+    if isinstance(val, str):
+        s_val = val.strip()
+        if s_val:
+            hits = []
+            for idx, opt in enumerate(options[:4]):
+                m_let = re.match(r"^\s*([A-Da-d])\s*[\)\.\:\-]\s*(.+)$", opt)
+                letter = m_let.group(1).upper() if m_let else letters[idx]
+                body = (m_let.group(2) if m_let else opt).strip()
+                if body == s_val or re.search(rf"(?<![0-9]){re.escape(s_val)}(?![0-9])", body):
+                    hits.append(letter)
+            if len(hits) == 1:
+                return [hits[0]]
+        return None
+
+    if not isinstance(val, (int, float)) or isinstance(val, bool):
         return None
     fval = float(val)
+
+    # Case 2: Exact zero (e.g. parity bit = 0)
     if fval == 0.0:
-        return None
-    # Candidate scales to cover s <-> ms <-> us unit conversions
-    scales = [1.0, 1e3, 1e6, 1e-3, 1e-6]
-    best_letter = None
-    best_rel_err = 0.02  # strict 2% tolerance
-    letters = ["A", "B", "C", "D"]
+        hits = []
+        for idx, opt in enumerate(options[:4]):
+            m_let = re.match(r"^\s*([A-Da-d])\s*[\)\.\:\-]\s*(.+)$", opt)
+            letter = m_let.group(1).upper() if m_let else letters[idx]
+            body = (m_let.group(2) if m_let else opt).strip()
+            if body == "0" or re.match(r"^0(?:\.0+)?(?:\s|$)", body):
+                hits.append(letter)
+        return [hits[0]] if len(hits) == 1 else None
+
+    # Case 3: Positive/negative numeric match across unit scales (1, 100%, k/M, m/u)
+    scales = [1.0, 100.0, 1e3, 1e6, 1e-3, 1e-6]
+    hits = []
     for idx, opt in enumerate(options[:4]):
         m_let = re.match(r"^\s*([A-Da-d])\s*[\)\.\:\-]\s*(.+)$", opt)
         letter = m_let.group(1).upper() if m_let else letters[idx]
@@ -32,12 +62,12 @@ def _match_numeric_option(val, options: list[str]) -> Optional[list[str]]:
         opt_num = float(nums[0].replace(",", "."))
         if opt_num == 0.0:
             continue
-        for sc in scales:
-            rel = abs(fval * sc - opt_num) / abs(opt_num)
-            if rel < best_rel_err:
-                best_rel_err = rel
-                best_letter = letter
-    return [best_letter] if best_letter else None
+        best_rel = min(abs(fval * sc - opt_num) / abs(opt_num) for sc in scales)
+        if best_rel < 0.015:  # strict 1.5% tolerance
+            hits.append((best_rel, letter))
+    if len(hits) == 1:
+        return [hits[0][1]]
+    return None
 
 from src.harness.calculator import safe_eval_code
 from src.harness.router import (
@@ -274,13 +304,13 @@ class RAGHarnessSolver:
 
         ans, method = parse_and_validate_answer(raw, q_type, options)
 
-        # Zero-risk deterministic numeric fallback: ONLY triggers if LLM failed to emit valid JSON
-        # (e.g. repetition loop hit max_tokens) while Python Calculator already computed an exact number!
-        if (ans is None or method != "json") and q_type == "math" and calc_info and calc_info.get("ok"):
+        # Deterministic exact Python-to-Option verification for math:
+        # If Python Calculator succeeded and uniquely matches 1 option (within 1.5%), trust exact Python result!
+        if q_type == "math" and calc_info and calc_info.get("ok"):
             num_ans = _match_numeric_option(calc_info.get("result"), options)
-            if num_ans:
+            if num_ans and ans != num_ans:
                 ans = num_ans
-                method = "python_numeric_fallback"
+                method = "python_exact_match"
 
         # Auto-retry 1 time if format validation failed
         if ans is None and remaining_s > 8.0:
