@@ -7,7 +7,7 @@ version: "3.8"
 
 services:
   ictu-qtech:
-    image: hoang30/ictu-qtech:2026
+    image: hoang30/ictu-qtech:2026-v2
     container_name: ictu-qtech
     restart: unless-stopped
     ipc: host
