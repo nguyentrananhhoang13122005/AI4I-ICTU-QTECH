@@ -442,6 +442,12 @@ class RAGHarnessSolver:
             kg_txt = query_kg_context(question, options, max_chars=950)
             if kg_txt:
                 context = f'<doc id="kg" source="Đồ thị tri thức liên chương">\n{kg_txt}\n</doc>\n\n' + context
+        elif q_type == "math" and os.environ.get("USE_KG", "1") == "1":
+            from src.retrieval.knowledge_graph import query_math_formula_kg
+
+            fkg_txt = query_math_formula_kg(question, options)
+            if fkg_txt:
+                context = f'<doc id="formula_kg" source="Tóm tắt công thức chuẩn giáo trình">\n{fkg_txt}\n</doc>\n\n' + context
 
         # 2. Inference (Single pass for easy lookup; Self-Consistency for hard questions if budget allows)
         votes = []

@@ -13,6 +13,11 @@ services:
     ipc: host
     ports:
       - "9014:8080"
+    networks:
+      default: {}
+      tunnel-net:
+        aliases:
+          - ictu-qtech-ai4i-9014
     volumes:
       - ictu_qtech_hf_cache:/root/.cache/huggingface
     environment:
@@ -31,3 +36,8 @@ services:
 
 volumes:
   ictu_qtech_hf_cache:
+
+networks:
+  tunnel-net:
+    external: true
+    name: tunnel-net

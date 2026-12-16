@@ -284,3 +284,42 @@ def query_kg_context(question: str, options: Optional[list[str]] = None, max_cha
     if len(out) > max_chars:
         out = out[:max_chars].rsplit("\n", 1)[0]
     return out.strip()
+
+
+def query_math_formula_kg(question: str, options: Optional[list[str]] = None) -> str:
+    """
+    Selective Formula Knowledge Graph (0B params, <0.1 ms) for the 2 error-prone
+    formula families (AS-i cycle time & Propagation delay T_s / CSMA).
+    Returns "" for all other math families (CRC, Parity, Bit Stuffing, Nyquist, Efficiency)
+    to guarantee zero interference.
+    """
+    q_norm = normalize_nfc(question or "").lower()
+    parts: list[str] = []
+
+    # 1. AS-i cycle time (Hoang Minh Son pp. 210-211)
+    if re.search(r"as-?i\b|as-?interface", q_norm) and re.search(
+        r"chu\s*kỳ|thời\s*gian|slave|trạm|bức\s*điện|lỗi|ms|µs|us", q_norm
+    ):
+        parts.append(
+            "• Chu kỳ mạng AS-i (Hoàng Minh Sơn, tr. 210–211):\n"
+            "  - Công thức chuẩn: T_cycle = (N_slave + 2 + N_error) * 25 * 6 µs = (N_slave + 2 + N_error) * 0.15 ms.\n"
+            "  - BẮT BUỘC luôn cộng +2 bức điện quản trị (1 bức điện tìm trạm mới + 1 bức điện quản trị/tham số hóa).\n"
+            "  - Ưu tiên gọi hàm có sẵn trong <python>: result = calc_asi_cycle_ms(n_slaves, n_errors) (tự cộng +2, trả về đơn vị ms)."
+        )
+
+    # 2. Propagation delay T_s & CSMA/CD, CSMA/CA (Hoang Minh Son pp. 19, 64-68)
+    if re.search(
+        r"lan\s*truyền|tốc\s*độ\s*truyền\s*sóng|hệ\s*số\s*vận\s*tốc|hằng\s*số\s*điện\s*môi|csma\s*/\s*c[da]|độ\s*dài\s*khung\s*tối\s*thiểu|chiều\s*dài\s*cáp\s*tối\s*đa",
+        q_norm,
+    ):
+        parts.append(
+            "• Thời gian lan truyền T_s & CSMA/CD, CSMA/CA (Hoàng Minh Sơn, tr. 19, 64–68):\n"
+            "  - c = 3e8 m/s. Hệ số vận tốc k < 1 (VD 0.66, 0.67): T_s = l / (k * c). Hằng số điện môi eps > 1 (VD 2.25, 4): T_s = l * sqrt(eps) / c.\n"
+            "  - Đổi đơn vị: 1 s = 1e3 ms = 1e6 µs; 1 Mbit/s = 1e6 bit/s; 1 kbit/s = 1e3 bit/s.\n"
+            "  - CSMA/CD luôn có hệ số 2 (đi-về 2*T_s): n_min = 2 * l * v / (k * c).\n"
+            "  - Ưu tiên gọi hàm có sẵn trong <python>: calc_ts(l_m, k=...) hoặc calc_ts(l_m, eps=...), calc_csmacd_nmin(l_m, v_bps, k=...), calc_csmaca_lmax(v_bps, k=...)."
+        )
+
+    if not parts:
+        return ""
+    return "[TÓM TẮT CÔNG THỨC CHUẨN GIÁO TRÌNH]\n" + "\n".join(parts)
